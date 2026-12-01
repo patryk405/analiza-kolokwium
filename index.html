@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analiza – kolokwium 1</title>
+<meta name="description" content="Interaktywne powtórzenie do 1. kolokwium z analizy: kresy, funkcje, ciągi, szeregi, granice, ciągłość, pochodne.">
+<meta name="theme-color" content="#14161c">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1b1d22; --muted:#5d636e; --line:#e2e0d8;
+  --accent:#3a5bd9; --accent-soft:#e7ecfb; --good:#1f8a4c; --good-soft:#e3f4ea;
+  --bad:#c23b3b; --bad-soft:#fbe7e7; --warn:#b7791f; --warn-soft:#fbf1df;
+  --c1:#3a5bd9; --c2:#d9534f; --c3:#1f8a4c; --c4:#b7791f; --grid:#e9e7e0; --axis:#9a9ea8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161c; --card:#1d2028; --ink:#e8e9ec; --muted:#9aa0ab; --line:#2c303a;
+    --accent:#7b96ff; --accent-soft:#232b45; --good:#4cc283; --good-soft:#1a3326;
+    --bad:#ff7a7a; --bad-soft:#3a1f22; --warn:#e6b450; --warn-soft:#3a3020;
+    --c1:#7b96ff; --c2:#ff7a7a; --c3:#4cc283; --c4:#e6b450; --grid:#252933; --axis:#5c6270;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161c; --card:#1d2028; --ink:#e8e9ec; --muted:#9aa0ab; --line:#2c303a;
+  --accent:#7b96ff; --accent-soft:#232b45; --good:#4cc283; --good-soft:#1a3326;
+  --bad:#ff7a7a; --bad-soft:#3a1f22; --warn:#e6b450; --warn-soft:#3a3020;
+  --c1:#7b96ff; --c2:#ff7a7a; --c3:#4cc283; --c4:#e6b450; --grid:#252933; --axis:#5c6270;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.topin{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 16px}
+.topin h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:15px;cursor:pointer}
+nav.tabs{max-width:820px;margin:0 auto;display:flex;gap:4px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px;font-size:15px;border:1px solid transparent}
+nav.tabs a.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft);font-weight:600}
+main{max-width:820px;margin:0 auto;padding:16px 16px 80px}
+.view{display:none}.view.on{display:block}
+h2{font-size:24px;line-height:1.25;margin:28px 0 8px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.def,.thm,.ex,.tip,.kol{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid var(--line);background:var(--card)}
+.def{border-left:4px solid var(--accent)}
+.thm{border-left:4px solid var(--good)}
+.ex{border-left:4px solid var(--warn)}
+.tip{background:var(--warn-soft);border-color:transparent}
+.kol{background:var(--accent-soft);border-color:transparent}
+.lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.def .lab{color:var(--accent)}.thm .lab{color:var(--good)}.ex .lab{color:var(--warn)}
+.star{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.katex{font-size:1.05em}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+.toc a{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.toc a:last-child{border-bottom:0}
+.toc .ok{color:var(--good);font-weight:700}
+.pill{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.done-btn{margin-top:14px;width:100%;padding:10px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--muted);font-size:15px;cursor:pointer}
+.done-btn.ok{border-style:solid;background:var(--good-soft);color:var(--good);border-color:transparent;font-weight:600}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}
+.widget .wt{font-weight:700;font-size:15px;margin-bottom:6px}
+.widget .wt::before{content:"▶ ";color:var(--accent)}
+canvas{width:100%;display:block;border-radius:10px;background:var(--bg);touch-action:pan-y}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;font-size:15px}
+.ctl label{display:flex;align-items:center;gap:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rng{display:block;width:100%;margin:6px 0;font-size:15px}
+.rng span{color:var(--muted)}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.out{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+.btn{font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.g{background:var(--good-soft);color:var(--good);border-color:transparent}
+.btn.r{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.hide{display:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle}
+.tblwrap{overflow-x:auto}
+/* fiszki */
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+.flash .q{font-size:20px;font-weight:700;text-align:center}
+.flash .a{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.flash .hint{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+.meta{color:var(--muted);font-size:14px}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.expl{margin-top:10px}
+.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.steps li{margin:6px 0}
+.sm{font-size:14px;color:var(--muted)}
+details{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+summary{cursor:pointer;padding:10px 14px;font-weight:600}
+details>div{padding:0 14px 12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <h1>Analiza · kolokwium 1</h1>
+    <span id="prog" class="pill">0/10</span>
+    <button class="iconbtn" id="themeBtn" aria-label="Zmień motyw">◐</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#start">Start</a>
+    <a href="#zbiory">Kresy</a>
+    <a href="#funkcje">Funkcje</a>
+    <a href="#ciagi">Ciągi</a>
+    <a href="#szeregi">Szeregi</a>
+    <a href="#granice">Granice</a>
+    <a href="#ciaglosc">Ciągłość</a>
+    <a href="#pochodne">Pochodne</a>
+    <a href="#fiszki">Fiszki</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#trening">Trening</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ======================= START ======================= -->
+<section class="view" id="v-start">
+  <h2>Na kolokwium – teoria</h2>
+  <p>Lista od prowadzącej. Klikaj, żeby przejść do tematu. Zielony ✓ = oznaczone jako „umiem” (zapisuje się w przeglądarce).</p>
+  <div class="card toc" id="tocKol"></div>
+
+  <h3>Jak się uczyć w pociągu</h3>
+  <ol>
+    <li><b>Działy</b> (zakładki u góry) – definicje, twierdzenia, przykłady i suwaki do zabawy. Elementy z listy prowadzącej mają znaczek <span class="star">KOLOS</span>.</li>
+    <li><b>Fiszki</b> – sama teoria. Najpierw powiedz definicję na głos / w głowie, potem odkryj.</li>
+    <li><b>Quiz</b> – pytania testowe z wyjaśnieniami.</li>
+    <li><b>Trening</b> – liczenie pochodnych krok po kroku i granice z de l’Hospitala.</li>
+  </ol>
+  <div class="tip">Strona działa też <b>offline</b>: otwórz ją raz z internetem, potem możesz ją odpalić w tunelu. Na iPhonie: Udostępnij → „Do ekranu początkowego”.</div>
+
+  <h3>Wszystkie działy</h3>
+  <div class="card toc" id="tocAll"></div>
+  <button class="btn" id="resetBtn" style="margin-top:8px">Wyczyść postęp</button>
+</section>
+
+<!-- ======================= ZBIORY / KRESY ======================= -->
+<section class="view" id="v-zbiory">
+  <h2>Zbiory, ograniczoność, kresy</h2>
+
+  <div class="def"><span class="lab">Definicja 1.1–1.2</span>
+    Zbiór $X\subset\mathbb R$ jest <b>ograniczony z dołu</b>, gdy $\exists_{m\in\mathbb R}\ \forall_{x\in X}\ x\ge m$,
+    a <b>z góry</b>, gdy $\exists_{M\in\mathbb R}\ \forall_{x\in X}\ x\le M$. Ograniczony = z dołu i z góry.
+  </div>
+
+  <div class="def"><span class="lab">Definicja 1.3 – element najmniejszy</span>
+    $a=\min X \iff a\in X\ \text{ oraz }\ \forall_{x\in X}\ x\ge a.$<br>
+    Analogicznie $b=\max X \iff b\in X$ oraz $\forall_{x\in X}\ x\le b$.
+    <p class="sm">Zbiór może nie mieć min ani max, np. $(0,1)$.</p>
+  </div>
+
+  <div class="def" id="kol-inf"><span class="lab">Definicja 1.5 – kres dolny <span class="star">KOLOS</span></span>
+    Niech $X\subset\mathbb R$ będzie ograniczony z dołu. Liczba $a$ jest <b>kresem dolnym</b> zbioru $X$, $a=\inf X$, wtedy i tylko wtedy, gdy
+    $$\forall_{x\in X}\ x\ge a\qquad\text{oraz}\qquad \forall_{\varepsilon>0}\ \exists_{x_0\in X}\ x_0\lt a+\varepsilon.$$
+    Jeśli $X$ nie jest ograniczony z dołu, to $\inf X=-\infty$.
+  </div>
+  <div class="tip"><b>Jak to rozumieć:</b> (1) $a$ jest ograniczeniem dolnym; (2) <i>nic większego od $a$ już nim nie jest</i> – jak tylko podniesiesz $a$ o dowolnie małe $\varepsilon$, to jakiś element zbioru „wpadnie” poniżej. Czyli <b>inf = największe ograniczenie dolne</b>. Kres <i>nie musi</i> należeć do zbioru (min musi).</div>
+
+  <div class="def"><span class="lab">Definicja 1.6 – kres górny</span>
+    $b=\sup X \iff \forall_{x\in X}\ x\le b$ oraz $\forall_{\varepsilon>0}\ \exists_{x_0\in X}\ x_0>b-\varepsilon$. Gdy $X$ nieograniczony z góry: $\sup X=\infty$.
+  </div>
+  <p>Uwaga 6: jeśli istnieje $\min X$, to $\min X=\inf X$ (analogicznie $\max=\sup$). <b>Aksjomat ciągłości:</b> każdy niepusty zbiór ograniczony z dołu ma kres dolny (z góry – górny).</p>
+
+  <div class="widget">
+    <div class="wt">Pobaw się kresem dolnym</div>
+    <div class="ctl"><select id="infSet">
+      <option value="0">{1/n : n∈ℕ}</option>
+      <option value="1">(0, 1]</option>
+      <option value="2">[−1, 2)</option>
+      <option value="3">{(−1)ⁿ/n : n∈ℕ}</option>
+      <option value="4">{1 − 1/n : n∈ℕ}</option>
+    </select></div>
+    <label class="rng">ε = <b id="infEpsV"></b> <span>(przesuń – zawsze znajdzie się $x_0\lt a+\varepsilon$)</span>
+      <input type="range" id="infEps" min="0.01" max="1" step="0.01" value="0.4"></label>
+    <canvas id="infCv" height="130"></canvas>
+    <div class="out" id="infOut"></div>
+  </div>
+
+  <h3>Przydatne do kolosa (krótko)</h3>
+  <ul>
+    <li>Logarytm: $\log_a b=c\iff a^c=b$ ($a>0,\ a\ne1,\ b>0$); $\log_a(b_1b_2)=\log_a b_1+\log_a b_2$, $\log_a b^m=m\log_a b$.</li>
+    <li>$\sqrt[n]{a^n}=|a|$ dla $n$ parzystego, $=a$ dla nieparzystego; w szczególności $\sqrt{x^2}=|x|$.</li>
+    <li>Indukcja: sprawdź dla $n_0$, potem z założenia dla $k$ wykaż dla $k+1$ (np. nierówność Bernoulliego $(1+x)^n>1+nx$).</li>
+  </ul>
+  <button class="done-btn" data-done="zbiory">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= FUNKCJE ======================= -->
+<section class="view" id="v-funkcje">
+  <h2>Funkcje</h2>
+
+  <div class="def" id="kol-funkcja"><span class="lab">Definicja 2.1 – funkcja <span class="star">KOLOS</span></span>
+    <b>Funkcją</b> określoną na zbiorze $X\subset\mathbb R$ i przyjmującą wartości ze zbioru $Y\subset\mathbb R$ nazywamy przyporządkowanie <b>każdemu</b> elementowi $x\in X$ <b>dokładnie jednego</b> elementu $y\in Y$. Oznaczenie: $f:X\to Y$.
+  </div>
+  <div class="def"><span class="lab">Definicja 2.2</span>
+    $X$ = <b>dziedzina</b> $D_f$, $Y$ = <b>przeciwdziedzina</b>, a $W_f=\{f(x)\in Y: x\in D_f\}$ = <b>zbiór wartości</b>.
+    Elementy $X$ to argumenty, $f(x)$ – wartość funkcji dla argumentu $x$.
+  </div>
+  <div class="tip">Kluczowe słowa: „<b>każdemu</b>” (nic z dziedziny nie zostaje bez wartości) i „<b>dokładnie jednego</b>” (jeden $x$ nie może mieć dwóch $y$). Przykład nie-funkcji: okrąg $x^2+y^2=1$ – dla $x=0$ są dwa $y$.</div>
+
+  <h3>Własności</h3>
+  <ul>
+    <li><b>„na” (surjekcja):</b> $W_f=Y$, tzn. $\forall_{y\in Y}\exists_{x\in X}\ f(x)=y$.</li>
+    <li><b>różnowartościowa (iniekcja):</b> $x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)$, wygodniej: $f(x_1)=f(x_2)\Rightarrow x_1=x_2$.</li>
+    <li><b>bijekcja</b> = iniekcja + surjekcja; wtedy istnieje <b>funkcja odwrotna</b> $f^{-1}(y)=x\iff y=f(x)$.</li>
+    <li><b>rosnąca</b> na $A$: $x\lt x_1\Rightarrow f(x)\lt f(x_1)$; malejąca, niemalejąca, nierosnąca analogicznie.</li>
+    <li><b>parzysta:</b> $-x\in A$ i $f(-x)=f(x)$ (symetria wzgl. $Oy$); <b>nieparzysta:</b> $f(-x)=-f(x)$ (symetria wzgl. $(0,0)$).</li>
+    <li><b>równe funkcje:</b> $D_f=D_g$ i $f(x)=g(x)$ dla wszystkich $x$. Np. $x+1\ne\frac{x^2-1}{x-1}$ (inne dziedziny).</li>
+  </ul>
+
+  <div class="def" id="kol-zlozenie"><span class="lab">Definicja 2.11 – złożenie funkcji <span class="star">KOLOS</span></span>
+    Niech $f:X\to Y$ i $g:Y\to Z$. Funkcję $h:X\to Z$ określoną wzorem
+    $$h(x)=g\big(f(x)\big)$$
+    nazywamy <b>złożeniem</b> funkcji $f$ i $g$ i oznaczamy $g\circ f$.
+  </div>
+  <div class="tip"><b>Najczęstszy błąd:</b> $g\circ f$ czytamy „$g$ po $f$” – <b>najpierw</b> działa $f$ (wewnętrzna), potem $g$ (zewnętrzna). Złożenie istnieje, gdy $W_f\subset D_g$. Złożenie jest <b>łączne</b>: $h\circ(g\circ f)=(h\circ g)\circ f$, ale <b>nie jest przemienne</b>: zwykle $f\circ g\ne g\circ f$.</div>
+  <div class="ex"><span class="lab">Przykład 7</span>
+    $f(x)=\sin x$, $g(x)=x^2$:
+    $(f\circ g)(x)=\sin x^2$, $(g\circ f)(x)=\sin^2x$, $(f\circ f)(x)=\sin\sin x$, $(g\circ g)(x)=x^4$.
+  </div>
+
+  <div class="widget">
+    <div class="wt">Składacz funkcji</div>
+    <div class="ctl">
+      <label>f(x) = <select id="cmpF"></select></label>
+      <label>g(x) = <select id="cmpG"></select></label>
+    </div>
+    <div class="out" id="cmpOut"></div>
+    <canvas id="cmpCv" height="220"></canvas>
+    <div class="sm"><span style="color:var(--c1)">━</span> $f\circ g$ &nbsp; <span style="color:var(--c2)">━</span> $g\circ f$</div>
+  </div>
+
+  <h3>Funkcje elementarne – ściąga</h3>
+  <div class="tblwrap"><table>
+    <tr><th>funkcja</th><th>dziedzina</th><th>wartości</th><th>uwagi</th></tr>
+    <tr><td>$\sin x,\ \cos x$</td><td>$\mathbb R$</td><td>$[-1,1]$</td><td>okres $2\pi$; sin nieparz., cos parz.</td></tr>
+    <tr><td>$\operatorname{tg}x$</td><td>$x\ne\frac\pi2+k\pi$</td><td>$\mathbb R$</td><td>okres $\pi$</td></tr>
+    <tr><td>$\operatorname{ctg}x$</td><td>$x\ne k\pi$</td><td>$\mathbb R$</td><td>okres $\pi$</td></tr>
+    <tr><td>$a^x$</td><td>$\mathbb R$</td><td>$(0,\infty)$</td><td>rośnie dla $a>1$</td></tr>
+    <tr><td>$\log_a x$</td><td>$(0,\infty)$</td><td>$\mathbb R$</td><td>odwrotna do $a^x$</td></tr>
+    <tr><td>$\arcsin x$</td><td>$[-1,1]$</td><td>$[-\frac\pi2,\frac\pi2]$</td><td></td></tr>
+    <tr><td>$\arccos x$</td><td>$[-1,1]$</td><td>$[0,\pi]$</td><td></td></tr>
+    <tr><td>$\operatorname{arctg}x$</td><td>$\mathbb R$</td><td>$(-\frac\pi2,\frac\pi2)$</td><td></td></tr>
+    <tr><td>$\operatorname{arcctg}x$</td><td>$\mathbb R$</td><td>$(0,\pi)$</td><td></td></tr>
+  </table></div>
+  <button class="done-btn" data-done="funkcje">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= CIĄGI ======================= -->
+<section class="view" id="v-ciagi">
+  <h2>Ciągi liczbowe</h2>
+  <div class="def" id="kol-ciag"><span class="lab">Definicja 3.1 – ciąg liczbowy <span class="star">KOLOS</span></span>
+    <b>Ciągiem liczbowym</b> nazywamy funkcję odwzorowującą zbiór liczb naturalnych $\mathbb N$ w zbiór liczb rzeczywistych $\mathbb R$, czyli $a:\mathbb N\to\mathbb R$.
+    Wartość dla $n$ to <b>$n$-ty wyraz</b> $a_n$; ciąg oznaczamy $(a_n)_{n\in\mathbb N}$ lub $(a_n)$, a zbiór jego wyrazów $\{a_n\}$.
+  </div>
+  <ul>
+    <li><b>ograniczony:</b> $\exists_{m,M}\forall_n\ m\le a_n\le M$.</li>
+    <li><b>monotoniczność:</b> badaj znak $a_{n+1}-a_n$ (lub dla $a_n>0$: porównaj $\frac{a_{n+1}}{a_n}$ z 1).</li>
+  </ul>
+
+  <div class="def"><span class="lab">Definicja 3.6 – granica ciągu</span>
+    $$\lim_{n\to\infty}a_n=a \iff \forall_{\varepsilon>0}\ \exists_{n_0\in\mathbb N}\ \forall_{n\ge n_0}\ |a_n-a|<\varepsilon.$$
+    Ciąg z granicą – <b>zbieżny</b>, bez – <b>rozbieżny</b>. Granica niewłaściwa: $\lim a_n=\infty \iff \forall_{\varepsilon>0}\exists_{n_0}\forall_{n>n_0}\ a_n>\varepsilon$.
+  </div>
+  <div class="widget">
+    <div class="wt">Definicja granicy na żywo</div>
+    <div class="ctl"><select id="seqSel">
+      <option value="0">aₙ = (n+1)/n → 1</option>
+      <option value="1">aₙ = (−1)ⁿ/n → 0</option>
+      <option value="2">aₙ = (2n²−1)/(n²+3) → 2</option>
+    </select></div>
+    <label class="rng">ε = <b id="seqEpsV"></b><input type="range" id="seqEps" min="0.02" max="0.8" step="0.01" value="0.3"></label>
+    <canvas id="seqCv" height="200"></canvas>
+    <div class="out" id="seqOut"></div>
+  </div>
+  <ul>
+    <li>Każdy ciąg zbieżny ma <b>dokładnie jedną</b> granicę i jest <b>ograniczony</b> (odwrotnie nie: $(-1)^n$).</li>
+    <li>Ciąg monotoniczny i ograniczony jest zbieżny. $e=\lim(1+\frac1n)^n\approx2{,}718$; jeśli $a_n\to\pm\infty$ to $(1+\frac1{a_n})^{a_n}\to e$.</li>
+    <li>$\sqrt[n]{a}\to1\ (a>0)$, $\sqrt[n]{n}\to1$, $\frac1{n^\alpha}\to0\ (\alpha>0)$, $a^n\to0\ (|a|<1)$.</li>
+    <li>Symbole nieoznaczone: $\infty-\infty,\ 0\cdot\infty,\ \frac00,\ \frac\infty\infty,\ 1^\infty,\ \infty^0,\ 0^0$.</li>
+  </ul>
+
+  <div class="thm" id="kol-3ciagi"><span class="lab">Twierdzenie 8 – o trzech ciągach <span class="star">KOLOS</span></span>
+    Jeśli ciągi $(a_n),(b_n),(c_n)$ spełniają warunki
+    $$a_n\le b_n\le c_n\ \text{ dla każdego } n\ge n_0,\qquad \lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=b,$$
+    to $\displaystyle\lim_{n\to\infty}b_n=b$.
+  </div>
+  <div class="tip">Obrazowo: „dwóch policjantów prowadzi złodzieja” – jeśli oba ograniczenia idą do tego samego $b$, środkowy ciąg nie ma wyjścia. Nie zapomnij napisać <b>obu</b> nierówności i <b>obu</b> granic.</div>
+  <div class="ex"><span class="lab">Przykład 11</span>
+    $$-\frac1n\le\frac1n\cos\frac{n\pi}4\le\frac1n,\qquad -\frac1n\to0,\ \ \frac1n\to0\ \Rightarrow\ \lim_{n\to\infty}\frac1n\cos\frac{n\pi}{4}=0.$$
+  </div>
+  <div class="ex"><span class="lab">Przykład – typowy na kolosie</span>
+    $$3=\sqrt[n]{3^n}\le\sqrt[n]{2^n+3^n}\le\sqrt[n]{3^n+3^n}=3\sqrt[n]2\to3\ \Rightarrow\ \lim\sqrt[n]{2^n+3^n}=3.$$
+    Ogólnie: $\sqrt[n]{a_1^n+\dots+a_k^n}\to\max a_i$.
+  </div>
+  <div class="widget">
+    <div class="wt">Twierdzenie o trzech ciągach – wykres</div>
+    <div class="ctl"><select id="tsSel">
+      <option value="0">bₙ = (1/n)·cos(nπ/4)</option>
+      <option value="1">bₙ = ⁿ√(2ⁿ+3ⁿ)</option>
+      <option value="2">bₙ = sin(n)/n</option>
+    </select></div>
+    <label class="rng">liczba wyrazów N = <b id="tsNV"></b><input type="range" id="tsN" min="5" max="80" step="1" value="30"></label>
+    <canvas id="tsCv" height="220"></canvas>
+    <div class="out" id="tsOut"></div>
+  </div>
+  <div class="thm"><span class="lab">Wniosek 1</span>Jeśli $a_n\to0$, a $(b_n)$ jest ograniczony, to $a_n b_n\to0$.</div>
+  <button class="done-btn" data-done="ciagi">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= SZEREGI ======================= -->
+<section class="view" id="v-szeregi">
+  <h2>Szeregi liczbowe</h2>
+  <div class="def"><span class="lab">Definicja</span>
+    Dla ciągu $(a_n)$ sumy częściowe $S_n=a_1+a_2+\dots+a_n$. Ciąg $(S_n)$ to <b>szereg</b> $\sum_{n=1}^\infty a_n$. Jeśli $\lim S_n=S$ (skończona) – szereg <b>zbieżny</b>, $S$ = suma szeregu.
+  </div>
+  <div class="thm"><span class="lab">Twierdzenie 14 – warunek konieczny zbieżności</span>
+    Jeżeli $\sum a_n$ jest zbieżny, to $\lim a_n=0$. <br><span class="sm">Contrapositive: $a_n\not\to0\Rightarrow$ szereg rozbieżny. Odwrotnie NIE działa: $\frac1n\to0$, a $\sum\frac1n$ rozbieżny.</span>
+  </div>
+  <ul>
+    <li>geometryczny $\sum aq^{n-1}$ – zbieżny dla $|q|<1$, suma $\frac{a}{1-q}$;</li>
+    <li>harmoniczny $\sum\frac1n$ – rozbieżny;</li>
+    <li>$\sum\frac1{n^\alpha}$ – zbieżny dla $\alpha>1$, rozbieżny dla $\alpha\le1$.</li>
+  </ul>
+
+  <div class="thm" id="kol-porown"><span class="lab">Twierdzenie 16 – kryterium porównawcze <span class="star">KOLOS</span></span>
+    (dla szeregów o wyrazach nieujemnych) Jeśli wyrazy szeregów $\sum a_n$ i $\sum b_n$ spełniają
+    $$0\le a_n\le b_n,\quad n\in\mathbb N,$$
+    to
+    <ul>
+      <li>jeśli $\sum b_n$ jest <b>zbieżny</b>, to $\sum a_n$ jest zbieżny;</li>
+      <li>jeśli $\sum a_n$ jest <b>rozbieżny</b>, to $\sum b_n$ jest rozbieżny.</li>
+    </ul>
+  </div>
+  <div class="tip"><b>Mnemotechnika:</b> „większy zbieżny ⇒ mniejszy zbieżny”, „mniejszy rozbieżny ⇒ większy rozbieżny”. Z tego, że mniejszy jest zbieżny <b>nic nie wynika</b> dla większego. Ważne założenie: wyrazy <b>nieujemne</b>.</div>
+  <div class="ex"><span class="lab">Przykład 18</span>
+    $0<\frac1{n^2}\le\frac1{n(n-1)}$ dla $n\ge2$, a $\sum\frac1{n(n-1)}=\sum\frac1{n(n+1)}$ jest zbieżny (suma teleskopowa $=1$, bo $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$). Zatem $\sum\frac1{n^2}$ zbieżny.
+  </div>
+  <div class="ex"><span class="lab">Przykład – rozbieżność</span>
+    $\frac1{\sqrt n}\ge\frac1n>0$ i $\sum\frac1n$ rozbieżny $\Rightarrow\sum\frac1{\sqrt n}$ rozbieżny.
+  </div>
+
+  <h3>Inne kryteria (dla $a_n\ge0$)</h3>
+  <ul>
+    <li><b>Cauchy’ego:</b> $\lim\sqrt[n]{a_n}=g$: $g<1$ zbieżny, $g>1$ rozbieżny.</li>
+    <li><b>d’Alemberta:</b> $\lim\frac{a_{n+1}}{a_n}=g$ ($a_n>0$): $g<1$ zbieżny, $g>1$ rozbieżny. Np. $\sum\frac{n!}{n^n}$: $g=\frac1e<1$.</li>
+    <li>$g=1$ – kryterium nic nie mówi.</li>
+    <li><b>Bezwzględna zbieżność:</b> $\sum|a_n|$ zbieżny. Zbieżny, ale nie bezwzględnie = <b>warunkowo zbieżny</b>.</li>
+  </ul>
+
+  <div class="thm" id="kol-leibniz"><span class="lab">Twierdzenie 21 – kryterium Leibniza <span class="star">KOLOS</span></span>
+    Niech $(a_n)$ będzie ciągiem o wyrazach <b>dodatnich</b> (szereg $\sum(-1)^{n+1}a_n$ nazywamy <b>przemiennym</b>). Jeżeli ciąg $(a_n)$ jest <b>malejący</b> i $\lim_{n\to\infty}a_n=0$, to szereg
+    $$\sum_{n=1}^\infty(-1)^{n+1}a_n$$
+    jest zbieżny.
+  </div>
+  <div class="ex"><span class="lab">Przykład 21</span>
+    $\sum(-1)^n\frac1n$: $a_n=\frac1n>0$, $\frac1n\to0$, $a_n-a_{n+1}=\frac1{n(n+1)}>0$ (malejący) $\Rightarrow$ zbieżny (Leibniz). Ale $\sum|(-1)^n\frac1n|=\sum\frac1n$ rozbieżny, więc zbieżny <b>warunkowo</b>.
+  </div>
+  <div class="tip">Sprawdzając Leibniza wypisz 3 rzeczy: $a_n>0$, $a_n$ malejący (np. $a_n-a_{n+1}>0$), $a_n\to0$. Jeśli $a_n\not\to0$ – szereg rozbieżny z warunku koniecznego.</div>
+
+  <div class="widget">
+    <div class="wt">Sumy częściowe Sₙ</div>
+    <div class="ctl"><select id="serSel">
+      <option value="0">Σ (−1)ⁿ⁺¹/n  (Leibniz)</option>
+      <option value="1">Σ 1/n  (harmoniczny)</option>
+      <option value="2">Σ 1/n²  (porównawcze)</option>
+      <option value="3">Σ 1/2ⁿ  (geometryczny)</option>
+      <option value="4">Σ (−1)ⁿ⁺¹  (aₙ ↛ 0)</option>
+    </select></div>
+    <label class="rng">N = <b id="serNV"></b><input type="range" id="serN" min="2" max="100" step="1" value="30"></label>
+    <canvas id="serCv" height="210"></canvas>
+    <div class="out" id="serOut"></div>
+  </div>
+  <button class="done-btn" data-done="szeregi">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= GRANICE ======================= -->
+<section class="view" id="v-granice">
+  <h2>Granice funkcji</h2>
+  <div class="def" id="kol-sasiedztwo"><span class="lab">Definicja 5.1 – sąsiedztwo punktu <span class="star">KOLOS</span></span>
+    <b>Sąsiedztwem</b> o promieniu $r>0$ punktu $x_0\in\mathbb R$ nazywamy zbiór
+    $$S(x_0,r)=(x_0-r,\ x_0+r)\setminus\{x_0\}.$$
+    Sąsiedztwo lewostronne: $S(x_0^-,r)=(x_0-r,x_0)$, prawostronne: $S(x_0^+,r)=(x_0,x_0+r)$. Sąsiedztwo $-\infty$: $(-\infty,b)$, $+\infty$: $(a,+\infty)$.
+  </div>
+  <div class="tip"><b>Sąsiedztwo ≠ otoczenie!</b> Otoczenie $O(x_0,r)=(x_0-r,x_0+r)$ <b>zawiera</b> $x_0$, sąsiedztwo go <b>wyklucza</b> (dziurka w środku). Sąsiedztwo używamy przy granicy (wartość w $x_0$ nie ma znaczenia), otoczenie – przy ciągłości.</div>
+  <div class="widget">
+    <div class="wt">Sąsiedztwo vs otoczenie</div>
+    <div class="ctl"><select id="nbSel">
+      <option value="S">sąsiedztwo S(x₀, r)</option>
+      <option value="L">sąsiedztwo lewostronne S(x₀⁻, r)</option>
+      <option value="P">sąsiedztwo prawostronne S(x₀⁺, r)</option>
+      <option value="O">otoczenie O(x₀, r)</option>
+    </select></div>
+    <label class="rng">x₀ = <b id="nbX0V"></b><input type="range" id="nbX0" min="-3" max="3" step="0.1" value="1"></label>
+    <label class="rng">r = <b id="nbRV"></b><input type="range" id="nbR" min="0.2" max="2.5" step="0.1" value="1"></label>
+    <canvas id="nbCv" height="100"></canvas>
+    <div class="out" id="nbOut"></div>
+  </div>
+
+  <div class="def"><span class="lab">Definicja 5.4 – granica funkcji wg Heinego</span>
+    $f$ określona przynajmniej na $S(x_0)$. $\lim_{x\to x_0}f(x)=g$ wtedy i tylko wtedy, gdy
+    $$\forall_{(x_n)\subset S(x_0)}\ \Big(\lim_{n\to\infty}x_n=x_0\Big)\Rightarrow\Big(\lim_{n\to\infty}f(x_n)=g\Big).$$
+    Granice jednostronne – to samo z $S(x_0^-)$ lub $S(x_0^+)$. Wartość $f(x_0)$ <b>nie ma wpływu</b> na granicę.
+  </div>
+  <p><b>Fakt 8:</b> jeśli są dwa ciągi $x_n'\to x_0$, $x_n''\to x_0$ ($\ne x_0$) z $\lim f(x_n')\ne\lim f(x_n'')$, to granica nie istnieje.</p>
+
+  <div class="thm" id="kol-wkw"><span class="lab">Twierdzenie 22 – warunek konieczny i wystarczający istnienia granicy <span class="star">KOLOS</span></span>
+    Funkcja $f$ ma w punkcie $x_0$ granicę (właściwą lub niewłaściwą) <b>wtedy i tylko wtedy, gdy</b>
+    $$\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x).$$
+    Wspólna wartość granic jednostronnych jest wtedy granicą funkcji.
+  </div>
+  <div class="tip">„Konieczny i wystarczający” = <b>równoważność (⇔)</b>. Typowe użycie: pokazać, że granica <b>nie istnieje</b>, licząc obie granice jednostronne i pokazując, że są różne (np. $\frac{|x|}{x}$ w 0, $\frac1x$ w 0, $\operatorname{sgn}x$ w 0).</div>
+  <div class="widget">
+    <div class="wt">Granice jednostronne – podchodzimy z lewej i z prawej</div>
+    <div class="ctl"><select id="limSel"></select></div>
+    <label class="rng">odległość δ od x₀ = <b id="limDV"></b><input type="range" id="limD" min="0" max="100" step="1" value="40"></label>
+    <canvas id="limCv" height="230"></canvas>
+    <div class="out" id="limOut"></div>
+  </div>
+
+  <h3>Arytmetyka i ważne granice</h3>
+  <ul>
+    <li>Granica sumy, różnicy, iloczynu, ilorazu (gdy mianownik $\not\to0$) = suma/różnica/… granic.</li>
+    <li>$\frac{p}{\infty}=0$, $\frac{p}{0^+}=\infty\ (p>0)$, $p^\infty=0$ dla $0\le p<1$, $p^\infty=\infty$ dla $p>1$.</li>
+    <li>$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\pm\infty}\Big(1+\frac1x\Big)^x=e.$</li>
+  </ul>
+  <button class="done-btn" data-done="granice">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= CIĄGŁOŚĆ ======================= -->
+<section class="view" id="v-ciaglosc">
+  <h2>Funkcje ciągłe</h2>
+  <div class="def"><span class="lab">Definicja 6.1 – otoczenie</span>
+    $O(x_0,r)=(x_0-r,\ x_0+r)$; lewostronne $O(x_0^-,r)=(x_0-r,x_0]$, prawostronne $O(x_0^+,r)=[x_0,x_0+r)$.
+  </div>
+  <div class="def" id="kol-ciaglosc"><span class="lab">Definicja 6.3 – ciągłość funkcji w punkcie <span class="star">KOLOS</span></span>
+    Niech $x_0\in\mathbb R$ i niech $f$ będzie określona przynajmniej na otoczeniu $O(x_0)$. Funkcja $f$ jest <b>ciągła w punkcie $x_0$</b> wtedy i tylko wtedy, gdy
+    $$\lim_{x\to x_0}f(x)=f(x_0).$$
+    (Lewostronnie ciągła: $f$ na $O(x_0^-)$ i $\lim_{x\to x_0^-}f(x)=f(x_0)$; prawostronnie analogicznie.)
+  </div>
+  <div class="tip">W praktyce sprawdzasz 3 rzeczy: (1) $f(x_0)$ istnieje, (2) $\lim_{x\to x_0}f(x)$ istnieje (czyli granice jednostronne są równe – tw. 22!), (3) są sobie równe. Intuicja: wykres „nie przerywa się” w $x_0$.</div>
+  <div class="def"><span class="lab">Definicja 6.5 – nieciągłość</span>
+    $f$ jest nieciągła w $x_0$, gdy nie istnieje $\lim_{x\to x_0}f(x)$ albo $\lim_{x\to x_0}f(x)\ne f(x_0)$.
+  </div>
+  <div class="widget">
+    <div class="wt">Dobierz parametr, żeby funkcja była ciągła</div>
+    <p style="margin:4px 0">$f(x)=\begin{cases}\dfrac{x^2-4}{x-2}, & x\ne2\\[4pt] a, & x=2\end{cases}$</p>
+    <label class="rng">a = <b id="ctAV"></b><input type="range" id="ctA" min="0" max="7" step="0.5" value="2"></label>
+    <canvas id="ctCv" height="220"></canvas>
+    <div class="out" id="ctOut"></div>
+  </div>
+  <h3>Twierdzenia o funkcjach ciągłych</h3>
+  <ul>
+    <li>Suma, różnica, iloczyn, iloraz ($g(x_0)\ne0$) funkcji ciągłych – ciągłe. Funkcje elementarne są ciągłe w swoich dziedzinach.</li>
+    <li><b>Weierstrass:</b> funkcja ciągła na $[a,b]$ jest ograniczona i osiąga swoje kresy.</li>
+    <li><b>Darboux:</b> $f$ ciągła na $[a,b]$, $f(a)\lt f(b)$ ⇒ przyjmuje każdą wartość $w\in(f(a),f(b))$.</li>
+    <li>$f$ ciągła na przedziale: różnowartościowa ⇔ ściśle monotoniczna.</li>
+  </ul>
+  <button class="done-btn" data-done="ciaglosc">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= POCHODNE ======================= -->
+<section class="view" id="v-pochodne">
+  <h2>Rachunek różniczkowy</h2>
+  <div class="def"><span class="lab">Definicja 7.1–7.2 – iloraz różnicowy i pochodna</span>
+    Iloraz różnicowy: $\dfrac{f(x)-f(x_0)}{x-x_0}=\dfrac{f(x_0+h)-f(x_0)}{h}$. Pochodna:
+    $$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}.$$
+    Geometrycznie: iloraz = współczynnik kierunkowy <b>siecznej</b>, pochodna = współczynnik <b>stycznej</b> ($=\operatorname{tg}\alpha$).
+    <b>Równanie stycznej:</b> $\ y=f'(x_0)(x-x_0)+f(x_0)$.
+  </div>
+  <div class="widget">
+    <div class="wt">Sieczna → styczna (h → 0)</div>
+    <div class="ctl"><select id="tgSel">
+      <option value="0">f(x) = x²</option>
+      <option value="1">f(x) = sin x</option>
+      <option value="2">f(x) = x³ − 3x</option>
+      <option value="3">f(x) = eˣ</option>
+      <option value="4">f(x) = |x|  (brak pochodnej w 0)</option>
+    </select></div>
+    <label class="rng">x₀ = <b id="tgX0V"></b><input type="range" id="tgX0" min="-2" max="2" step="0.1" value="1"></label>
+    <label class="rng">h = <b id="tgHV"></b><input type="range" id="tgH" min="-1.5" max="1.5" step="0.01" value="1"></label>
+    <canvas id="tgCv" height="240"></canvas>
+    <div class="out" id="tgOut"></div>
+  </div>
+  <p class="sm">Uwaga 40–41: nie w każdym punkcie ciągłości istnieje styczna (np. $|x|$ w 0); gdy nie ma stycznej – nie ma pochodnej.</p>
+
+  <h3>Tabela pochodnych</h3>
+  <div class="tblwrap"><table>
+    <tr><td>$(c)'=0$</td><td>$(x^\alpha)'=\alpha x^{\alpha-1}$</td></tr>
+    <tr><td>$(\sqrt x)'=\dfrac1{2\sqrt x}$</td><td>$(\sqrt[n]x)'=\dfrac1{n\sqrt[n]{x^{n-1}}}$</td></tr>
+    <tr><td>$(\sin x)'=\cos x$</td><td>$(\cos x)'=-\sin x$</td></tr>
+    <tr><td>$(\operatorname{tg}x)'=\dfrac1{\cos^2x}$</td><td>$(\operatorname{ctg}x)'=-\dfrac1{\sin^2x}$</td></tr>
+    <tr><td>$(a^x)'=a^x\ln a$</td><td>$(e^x)'=e^x$</td></tr>
+    <tr><td>$(\ln x)'=\dfrac1x$</td><td>$(\log_a x)'=\dfrac1{x\ln a}$</td></tr>
+    <tr><td>$(\arcsin x)'=\dfrac1{\sqrt{1-x^2}}$</td><td>$(\arccos x)'=-\dfrac1{\sqrt{1-x^2}}$</td></tr>
+    <tr><td>$(\operatorname{arctg}x)'=\dfrac1{1+x^2}$</td><td>$(\operatorname{arcctg}x)'=-\dfrac1{1+x^2}$</td></tr>
+  </table></div>
+
+  <h3>Reguły różniczkowania (Tw. 31–33)</h3>
+  <div class="thm">
+    $(f\pm g)'=f'\pm g'$, $\quad(cf)'=cf'$<br>
+    $(fg)'=f'g+fg'$<br>
+    $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\quad(g\ne0)$<br>
+    <b>Funkcja złożona:</b> $(g\circ f)'(x_0)=g'\big(f(x_0)\big)\cdot f'(x_0)$ – „pochodna zewnętrznej × pochodna wewnętrznej”.<br>
+    <b>Funkcja odwrotna:</b> $(f^{-1})'(y_0)=\dfrac1{f'(x_0)}$, $y_0=f(x_0)$, $f'(x_0)\ne0$.
+  </div>
+  <p>Ćwicz w zakładce <a href="#trening">Trening</a>.</p>
+
+  <h3>Monotoniczność i ekstrema</h3>
+  <div class="thm"><span class="lab">Tw. 34</span> Na przedziale $P$: $f'>0$ ⇒ rosnąca; $f'<0$ ⇒ malejąca; $f'=0$ ⇒ stała; $f'\ge0$ ⇒ niemalejąca; $f'\le0$ ⇒ nierosnąca.</div>
+  <div class="def"><span class="lab">Def. 7.5 – ekstremum lokalne</span> Minimum lokalne właściwe w $x_0$: $\exists_{\delta>0}\forall_{x\in S(x_0,\delta)}\ f(x)>f(x_0)$; maksimum: $f(x)\lt f(x_0)$.</div>
+  <div class="thm"><span class="lab">Tw. 37 – warunek konieczny</span> Jeśli $f$ ma ekstremum w $x_0$ i istnieje $f'(x_0)$, to $f'(x_0)=0$. <span class="sm">(Nie wystarczy: $x^3$ w 0.)</span></div>
+  <div class="thm"><span class="lab">Tw. 38 – warunek wystarczający I</span> $f'(x_0)=0$ i $f'$ <b>zmienia znak</b> w $x_0$: z $+$ na $-$ → maksimum, z $-$ na $+$ → minimum.</div>
+  <div class="thm"><span class="lab">Tw. 39 – warunek wystarczający II</span> $f'(x_0)=0$, $f''(x_0)\ne0$: $f''(x_0)<0$ → maksimum, $f''(x_0)>0$ → minimum.</div>
+
+  <h3>Wypukłość, punkty przegięcia</h3>
+  <ul>
+    <li>$f''>0$ na $(a,b)$ ⇒ <b>ściśle wypukła</b> (∪, odcinek nad wykresem).</li>
+    <li>$f''<0$ ⇒ <b>ściśle wklęsła</b> (∩).</li>
+    <li>Punkt przegięcia – zmiana wypukłości; może być tylko tam, gdzie $f''=0$ lub $f''$ nie istnieje.</li>
+  </ul>
+
+  <h3>Asymptoty</h3>
+  <ul>
+    <li><b>Pionowa</b> $x=a$: $\lim_{x\to a^\pm}f(x)=\pm\infty$ (tylko w skończonych krańcach dziedziny, które do niej nie należą).</li>
+    <li><b>Ukośna</b> $y=Ax+B$ w $\infty$: $A=\lim_{x\to\infty}\frac{f(x)}x$, $B=\lim_{x\to\infty}(f(x)-Ax)$. Gdy $A=0$ – <b>pozioma</b> $y=B$.</li>
+  </ul>
+
+  <h3>Reguła de l’Hospitala</h3>
+  <div class="thm">Jeśli $\lim f=\lim g=0$ (lub $=\infty$) i istnieje $\lim\frac{f'}{g'}$, to $\displaystyle\lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}$.</div>
+  <div class="tblwrap"><table>
+    <tr><th>nieoznaczoność</th><th>przekształcenie</th><th>dostajemy</th></tr>
+    <tr><td>$0\cdot\infty$</td><td>$fg=\dfrac{f}{1/g}$</td><td>$\frac00$ lub $\frac\infty\infty$</td></tr>
+    <tr><td>$\infty-\infty$</td><td>$f-g=\dfrac{\frac1g-\frac1f}{\frac1{fg}}$</td><td>$\frac00$</td></tr>
+    <tr><td>$1^\infty,\ \infty^0,\ 0^0$</td><td>$f^g=e^{g\ln f}$</td><td>$0\cdot\infty$</td></tr>
+  </table></div>
+
+  <h3>Przebieg zmienności – schemat</h3>
+  <ol class="steps">
+    <li>Dziedzina.</li>
+    <li>Parzystość, okresowość, miejsca zerowe, ciągłość.</li>
+    <li>Granice na „krańcach” dziedziny.</li>
+    <li>Asymptoty pionowe i ukośne.</li>
+    <li>$f'$: dziedzina, punkty krytyczne, monotoniczność, ekstrema.</li>
+    <li>$f''$: wypukłość/wklęsłość, punkty przegięcia.</li>
+    <li>Tabelka, wykres.</li>
+  </ol>
+  <div class="widget">
+    <div class="wt">f, f′, f″ na jednym wykresie</div>
+    <div class="ctl">
+      <select id="pzSel">
+        <option value="0">f(x) = x³ − 3x</option>
+        <option value="1">f(x) = x²/(x − 1)</option>
+        <option value="2">f(x) = x·e⁻ˣ</option>
+        <option value="3">f(x) = x⁴ − 2x²</option>
+      </select>
+      <label><input type="checkbox" id="pz1" checked> f′</label>
+      <label><input type="checkbox" id="pz2"> f″</label>
+    </div>
+    <canvas id="pzCv" height="260"></canvas>
+    <div class="sm"><span style="color:var(--c1)">━ f</span> &nbsp; <span style="color:var(--c2)">━ f′</span> &nbsp; <span style="color:var(--c3)">━ f″</span> &nbsp; ● ekstrema &nbsp; ◆ przegięcia</div>
+    <div class="out" id="pzOut"></div>
+  </div>
+
+  <h3>Twierdzenia o wartości średniej</h3>
+  <ul>
+    <li><b>Rolle:</b> $f$ ciągła na $[a,b]$, różniczkowalna na $(a,b)$, $f(a)=f(b)$ ⇒ $\exists_{c\in(a,b)}f'(c)=0$.</li>
+    <li><b>Lagrange:</b> ⇒ $\exists_{c\in(a,b)}\ f'(c)=\dfrac{f(b)-f(a)}{b-a}$.</li>
+    <li><b>Cauchy:</b> + $g'\ne0$ ⇒ $\exists_c\ \dfrac{f'(c)}{g'(c)}=\dfrac{f(b)-f(a)}{g(b)-g(a)}$.</li>
+    <li><b>Taylor:</b> $f(x)=\sum_{k=0}^{n-1}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_n$, $R_n=\frac{f^{(n)}(c)}{n!}(x-x_0)^n$; dla $x_0=0$ – Maclaurin.</li>
+  </ul>
+  <button class="done-btn" data-done="pochodne">Oznacz dział jako „umiem”</button>
+</section>
+
+<!-- ======================= FISZKI ======================= -->
+<section class="view" id="v-fiszki">
+  <h2>Fiszki – teoria</h2>
+  <div class="ctl">
+    <select id="fcSet">
+      <option value="kol">Tylko lista na kolosa (10)</option>
+      <option value="all">Wszystko (kolos + dodatkowe)</option>
+      <option value="bad">Tylko te „nie umiem”</option>
+    </select>
+    <button class="btn" id="fcShuffle">Przetasuj</button>
+  </div>
+  <div class="meta" id="fcMeta"></div>
+  <div class="card flash" id="fcCard"><div class="q" id="fcQ"></div><div class="a hide" id="fcA"></div><div class="hint" id="fcHint">Dotknij, żeby odkryć</div></div>
+  <div class="row">
+    <button class="btn r" id="fcBad" style="flex:1">✗ Nie umiem</button>
+    <button class="btn g" id="fcGood" style="flex:1">✓ Umiem</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="fcPrev" style="flex:1">← Poprzednia</button>
+    <button class="btn" id="fcNext" style="flex:1">Następna →</button>
+  </div>
+</section>
+
+<!-- ======================= QUIZ ======================= -->
+<section class="view" id="v-quiz">
+  <h2>Quiz</h2>
+  <div class="meta" id="qzMeta"></div>
+  <div class="bar"><i id="qzBar"></i></div>
+  <div class="card" id="qzCard"></div>
+  <div class="row"><button class="btn pri" id="qzNext" style="flex:1">Dalej →</button></div>
+</section>
+
+<!-- ======================= TRENING ======================= -->
+<section class="view" id="v-trening">
+  <h2>Trening – pochodne i granice</h2>
+  <div class="ctl">
+    <select id="trSel">
+      <option value="d">Pochodne</option>
+      <option value="h">Granice (de l’Hospital)</option>
+      <option value="p">Przebieg zmienności (pełny przykład)</option>
+    </select>
+  </div>
+  <div id="trDrill">
+    <div class="meta" id="trMeta"></div>
+    <div class="card"><div class="q" id="trQ" style="font-size:20px;text-align:center"></div>
+      <div id="trA" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"></div></div>
+    <div class="row">
+      <button class="btn pri" id="trShow" style="flex:1">Pokaż rozwiązanie</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn r" id="trBad" style="flex:1">✗ Źle</button>
+      <button class="btn g" id="trGood" style="flex:1">✓ Dobrze</button>
+    </div>
+  </div>
+  <div id="trFull" class="hide">
+    <div class="ex"><span class="lab">Zbadaj przebieg zmienności</span> $\displaystyle f(x)=\frac{x^2}{x-1}$</div>
+    <ol class="steps">
+      <li><b>Dziedzina:</b> $x-1\ne0$ ⇒ $D_f=\mathbb R\setminus\{1\}$.</li>
+      <li><b>Własności:</b> ani parzysta, ani nieparzysta ($D_f$ niesymetryczna). Miejsce zerowe: $x=0$. Ciągła w dziedzinie (elementarna).</li>
+      <li><b>Granice:</b> $\lim_{x\to1^-}\frac{x^2}{x-1}=\frac{1}{0^-}=-\infty$, $\lim_{x\to1^+}=\frac1{0^+}=+\infty$; $\lim_{x\to\pm\infty}f(x)=\pm\infty$.</li>
+      <li><b>Asymptoty:</b> pionowa obustronna $x=1$. Ukośna: $A=\lim\frac{x^2}{x(x-1)}=1$, $B=\lim\left(\frac{x^2}{x-1}-x\right)=\lim\frac{x}{x-1}=1$ ⇒ $y=x+1$ (w $\pm\infty$).</li>
+      <li><b>Pierwsza pochodna:</b> $f'(x)=\frac{2x(x-1)-x^2}{(x-1)^2}=\frac{x(x-2)}{(x-1)^2}$. Zera: $0$, $2$. Znak jak $x(x-2)$: $+$ na $(-\infty,0)$, $-$ na $(0,1)$ i $(1,2)$, $+$ na $(2,\infty)$. <br>Rosnąca na $(-\infty,0]$ i $[2,\infty)$, malejąca na $[0,1)$ i $(1,2]$. <b>Max</b> w $0$: $f(0)=0$; <b>min</b> w $2$: $f(2)=4$.</li>
+      <li><b>Druga pochodna:</b> $f(x)=x+1+\frac1{x-1}$ ⇒ $f'(x)=1-\frac1{(x-1)^2}$, $f''(x)=\frac{2}{(x-1)^3}$. $f''<0$ dla $x<1$ (wklęsła), $f''>0$ dla $x>1$ (wypukła). Brak punktów przegięcia ($1\notin D_f$).</li>
+    </ol>
+    <div class="tblwrap"><table>
+      <tr><th>$x$</th><td>$(-\infty,0)$</td><td>$0$</td><td>$(0,1)$</td><td>$1$</td><td>$(1,2)$</td><td>$2$</td><td>$(2,\infty)$</td></tr>
+      <tr><th>$f'$</th><td>+</td><td>0</td><td>−</td><td>✕</td><td>−</td><td>0</td><td>+</td></tr>
+      <tr><th>$f''$</th><td>−</td><td>−</td><td>−</td><td>✕</td><td>+</td><td>+</td><td>+</td></tr>
+      <tr><th>$f$</th><td>↗ ∩</td><td>max 0</td><td>↘ ∩</td><td>as.</td><td>↘ ∪</td><td>min 4</td><td>↗ ∪</td></tr>
+    </table></div>
+    <p>Wykres: w zakładce <a href="#pochodne">Pochodne</a> → widżet „f, f′, f″” → wybierz $x^2/(x-1)$.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+const R = String.raw;
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function tex(el){
+  if (window.renderMathInElement) renderMathInElement(el, {delimiters:[
+    {left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},
+    {left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}], throwOnError:false});
+}
+function fmt(x, d=3){ if(!isFinite(x)) return x>0?"∞":x<0?"−∞":"—"; const s = (+x.toFixed(d)).toString(); return s.replace("-", "−").replace(".", ","); }
+
+/* ---------------- theme ---------------- */
+(function(){
+  const t = LS.get("theme", null); if (t) document.documentElement.dataset.theme = t;
+  $("#themeBtn").onclick = () => {
+    const cur = document.documentElement.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const nx = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nx; LS.set("theme", nx); redrawAll();
+  };
+})();
+
+/* ---------------- progress / TOC ---------------- */
+const KOL = [
+  ["kol-inf","zbiory","Definicja kresu dolnego zbioru"],
+  ["kol-funkcja","funkcje","Definicja funkcji"],
+  ["kol-zlozenie","funkcje","Definicja złożenia funkcji"],
+  ["kol-ciag","ciagi","Definicja ciągu liczbowego"],
+  ["kol-3ciagi","ciagi","Twierdzenie o 3 ciągach"],
+  ["kol-porown","szeregi","Kryterium porównawcze"],
+  ["kol-leibniz","szeregi","Kryterium Leibniza"],
+  ["kol-wkw","granice","Warunek konieczny i wystarczający istnienia granicy funkcji"],
+  ["kol-ciaglosc","ciaglosc","Definicja ciągłości funkcji w punkcie"],
+  ["kol-sasiedztwo","granice","Definicja sąsiedztwa punktu"],
+];
+const SECT = [["zbiory","Zbiory i kresy"],["funkcje","Funkcje, złożenie"],["ciagi","Ciągi, tw. o 3 ciągach"],["szeregi","Szeregi, kryteria"],["granice","Granice funkcji, sąsiedztwo"],["ciaglosc","Ciągłość"],["pochodne","Pochodne (cały rozdział 7)"]];
+function fcState(){ return LS.get("fc", {}); }
+function renderToc(){
+  const st = fcState(), done = LS.get("done", {});
+  let n = 0;
+  $("#tocKol").innerHTML = KOL.map(([id,sec,t]) => { const ok = st[id]==="g"; if(ok) n++;
+    return `<a href="#${sec}/${id}"><span>${t}</span><span class="ok">${ok?"✓":""}</span></a>`; }).join("");
+  $("#tocAll").innerHTML = SECT.map(([s,t]) => `<a href="#${s}"><span>${t}</span><span class="ok">${done[s]?"✓":""}</span></a>`).join("");
+  $("#prog").textContent = `${n}/10`;
+  document.querySelectorAll("[data-done]").forEach(b => {
+    const ok = !!done[b.dataset.done]; b.classList.toggle("ok", ok);
+    b.textContent = ok ? "✓ Umiem ten dział (kliknij, by cofnąć)" : "Oznacz dział jako „umiem”";
+  });
+}
+document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
+  const d = LS.get("done", {}); d[b.dataset.done] = !d[b.dataset.done]; LS.set("done", d); renderToc();
+});
+$("#resetBtn").onclick = () => { if (confirm("Wyczyścić postęp fiszek i działów?")) { LS.set("done", {}); LS.set("fc", {}); renderToc(); buildDeck(); } };
+
+/* ---------------- routing ---------------- */
+const views = ["start","zbiory","funkcje","ciagi","szeregi","granice","ciaglosc","pochodne","fiszki","quiz","trening"];
+function route(){
+  const h = (location.hash || "#start").slice(1); const [v, anchor] = h.split("/");
+  const name = views.includes(v) ? v : "start";
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + name));
+  document.querySelectorAll("#tabs a").forEach(a => { const on = a.getAttribute("href") === "#" + name; a.classList.toggle("on", on); if (on) a.scrollIntoView({block:"nearest", inline:"center"}); });
+  requestAnimationFrame(() => {
+    redrawAll();
+    if (anchor && document.getElementById(anchor)) { const el = document.getElementById(anchor); const y = el.getBoundingClientRect().top + scrollY - 110; scrollTo({top:y}); }
+    else scrollTo({top:0});
+  });
+}
+addEventListener("hashchange", route);
+
+/* ---------------- plotting ---------------- */
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function Plot(cv, o){
+  if (!cv.dataset.h) cv.dataset.h = cv.getAttribute("height");
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = +cv.dataset.h;
+  if (!W) return null;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const [x0,x1] = o.x, [y0,y1] = o.y, pad = 6;
+  const X = x => pad + (x - x0) / (x1 - x0) * (W - 2*pad);
+  const Y = y => H - pad - (y - y0) / (y1 - y0) * (H - 2*pad);
+  const P = {c, X, Y, W, H,
+    col: n => css(n),
+    grid(step=1, stepy=step){
+      c.lineWidth = 1; c.strokeStyle = css("--grid");
+      for (let g = Math.ceil(x0/step)*step; g <= x1; g += step){ c.beginPath(); c.moveTo(X(g),0); c.lineTo(X(g),H); c.stroke(); }
+      for (let g = Math.ceil(y0/stepy)*stepy; g <= y1; g += stepy){ c.beginPath(); c.moveTo(0,Y(g)); c.lineTo(W,Y(g)); c.stroke(); }
+      c.strokeStyle = css("--axis"); c.lineWidth = 1.2;
+      if (y0<=0 && y1>=0){ c.beginPath(); c.moveTo(0,Y(0)); c.lineTo(W,Y(0)); c.stroke(); }
+      if (x0<=0 && x1>=0){ c.beginPath(); c.moveTo(X(0),0); c.lineTo(X(0),H); c.stroke(); }
+      return P;
+    },
+    fn(f, color, w=2.2, dash, from=x0, to=x1){
+      c.strokeStyle = css(color) || color; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath();
+      let pen = false, prev = null; const N = 600;
+      for (let i = 0; i <= N; i++){
+        const x = from + (to - from) * i / N, y = f(x);
+        if (!isFinite(y) || Math.abs(y) > 1e6 || (prev != null && Math.abs(y - prev) > (y1 - y0) * 1.5)){ pen = false; prev = isFinite(y) ? y : null; continue; }
+        const py = Math.max(-H, Math.min(2*H, Y(y)));
+        if (pen) c.lineTo(X(x), py); else { c.moveTo(X(x), py); pen = true; }
+        prev = y;
+      }
+      c.stroke(); c.setLineDash([]); return P;
+    },
+    line(xa, ya, xb, yb, color, w=1.6, dash){ c.strokeStyle = css(color)||color; c.lineWidth = w; c.setLineDash(dash||[]); c.beginPath(); c.moveTo(X(xa),Y(ya)); c.lineTo(X(xb),Y(yb)); c.stroke(); c.setLineDash([]); return P; },
+    dot(x, y, color, r=4, open=false){ c.beginPath(); c.arc(X(x),Y(y),r,0,7); if(open){ c.fillStyle = css("--bg"); c.fill(); c.strokeStyle = css(color)||color; c.lineWidth = 2; c.stroke(); } else { c.fillStyle = css(color)||color; c.fill(); } return P; },
+    diamond(x, y, color, r=5){ c.beginPath(); c.moveTo(X(x),Y(y)-r); c.lineTo(X(x)+r,Y(y)); c.lineTo(X(x),Y(y)+r); c.lineTo(X(x)-r,Y(y)); c.closePath(); c.fillStyle = css(color); c.fill(); return P; },
+    band(ya, yb, color, alpha=.15){ c.globalAlpha = alpha; c.fillStyle = css(color)||color; c.fillRect(0, Y(yb), W, Y(ya) - Y(yb)); c.globalAlpha = 1; return P; },
+    vband(xa, xb, color, alpha=.15){ c.globalAlpha = alpha; c.fillStyle = css(color)||color; c.fillRect(X(xa), 0, X(xb) - X(xa), H); c.globalAlpha = 1; return P; },
+    text(s, x, y, color="--muted", align="left", size=13){ c.fillStyle = css(color)||color; c.font = `${size}px system-ui,sans-serif`; c.textAlign = align; c.fillText(s, X(x), Y(y)); return P; },
+    textPx(s, px, py, color="--muted", align="left", size=13){ c.fillStyle = css(color)||color; c.font = `${size}px system-ui,sans-serif`; c.textAlign = align; c.fillText(s, px, py); return P; }
+  };
+  return P;
+}
+const redrawers = [];
+function widget(ids, draw){ redrawers.push(draw); ids.forEach(id => { const el = $(id); el.addEventListener("input", draw); el.addEventListener("change", draw); }); }
+function redrawAll(){ redrawers.forEach(f => { try { f(); } catch(e){ console.error(e); } }); }
+addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(redrawAll, 120); });
+
+/* ---- W: kres dolny ---- */
+const INFSETS = [
+  {name:"{1/n}", pts:Array.from({length:60},(_,i)=>1/(i+1)), inf:0, min:null, sup:1, max:1, rng:[-0.3,1.3]},
+  {name:"(0,1]", iv:[0,1,false,true], inf:0, min:null, sup:1, max:1, rng:[-0.3,1.3]},
+  {name:"[−1,2)", iv:[-1,2,true,false], inf:-1, min:-1, sup:2, max:null, rng:[-1.5,2.5]},
+  {name:"{(−1)ⁿ/n}", pts:Array.from({length:60},(_,i)=>Math.pow(-1,i+1)/(i+1)), inf:-1, min:-1, sup:.5, max:.5, rng:[-1.4,1]},
+  {name:"{1−1/n}", pts:Array.from({length:60},(_,i)=>1-1/(i+1)), inf:0, min:0, sup:1, max:null, rng:[-0.3,1.3]},
+];
+widget(["#infSet","#infEps"], function(){
+  const s = INFSETS[+$("#infSet").value], e = +$("#infEps").value; $("#infEpsV").textContent = fmt(e,2);
+  const P = Plot($("#infCv"), {x:s.rng, y:[-1,1]}); if(!P) return;
+  P.line(s.rng[0],0,s.rng[1],0,"--axis",1.5);
+  P.vband(s.inf, s.inf + e, "--c3", .18);
+  for (let t = Math.ceil(s.rng[0]*2)/2; t <= s.rng[1]; t += .5){ P.line(t,-.08,t,.08,"--axis",1); P.text(fmt(t,1), t, -.45, "--muted", "center", 12); }
+  let x0;
+  if (s.iv){ const [a,b,ca,cb] = s.iv; P.line(a,0,b,0,"--c1",5); P.dot(a,0,"--c1",5,!ca); P.dot(b,0,"--c1",5,!cb); x0 = ca ? a : a + e/2; }
+  else { s.pts.forEach(p => P.dot(p,0,"--c1",3)); x0 = s.pts.filter(p => p < s.inf + e).sort((a,b)=>b-a)[0]; }
+  P.line(s.inf,-.6,s.inf,.6,"--c2",2); P.text("inf", s.inf, .7, "--c2", "center");
+  P.line(s.inf+e,-.6,s.inf+e,.6,"--c3",1.5,[4,3]); P.text("inf+ε", s.inf+e, .7, "--c3", "left");
+  if (x0 != null) { P.dot(x0,0,"--c4",6); P.text("x₀", x0, .3, "--c4", "center"); }
+  $("#infOut").innerHTML = `inf = <b>${fmt(s.inf)}</b> · min ${s.min==null?"<b>nie istnieje</b> (kres nie należy do zbioru)":"= <b>"+fmt(s.min)+"</b>"} · sup = ${fmt(s.sup)} · max ${s.max==null?"nie istnieje":"= "+fmt(s.max)}<br>Dla ε = ${fmt(e,2)} znaleziony element x₀ = ${fmt(x0)} &lt; inf + ε = ${fmt(s.inf+e)} ✓`;
+});
+
+/* ---- W: składanie funkcji ---- */
+const wrap = a => a === "x" ? "x" : R`\left(${a}\right)`;
+const CF = [
+  {n:"x²", t:a => a==="x" ? "x^2" : R`\left(${a}\right)^2`, f:x=>x*x, D:"R", W:"R+0"},
+  {n:"sin x", t:a => R`\sin ${wrap(a)}`, f:Math.sin, D:"R", W:"[-1,1]"},
+  {n:"√x", t:a => R`\sqrt{${a}}`, f:x => x>=0?Math.sqrt(x):NaN, D:"R+0", W:"R+0"},
+  {n:"x + 1", t:a => R`${a}+1`, f:x=>x+1, D:"R", W:"R"},
+  {n:"ln x", t:a => R`\ln ${wrap(a)}`, f:x => x>0?Math.log(x):NaN, D:"R+", W:"R"},
+  {n:"eˣ", t:a => R`e^{${a}}`, f:Math.exp, D:"R", W:"R+"},
+  {n:"1/x", t:a => R`\frac{1}{${a}}`, f:x => 1/x, D:"R*", W:"R*"},
+];
+const SETTEX = {"R":R`\mathbb R`, "R+0":R`[0,\infty)`, "R+":R`(0,\infty)`, "[-1,1]":R`[-1,1]`, "R*":R`\mathbb R\setminus\{0\}`};
+function sub(A,B){ if (B==="R"||A===B) return true; if (A==="R+") return B==="R+0"||B==="R*"; return false; }
+["#cmpF","#cmpG"].forEach((id,k) => { $(id).innerHTML = CF.map((f,i)=>`<option value="${i}">${f.n}</option>`).join(""); $(id).value = k ? 0 : 1; });
+widget(["#cmpF","#cmpG"], function(){
+  const f = CF[+$("#cmpF").value], g = CF[+$("#cmpG").value];
+  const fg = f.t(g.t("x")), gf = g.t(f.t("x"));
+  const c1 = sub(g.W, f.D), c2 = sub(f.W, g.D);
+  const out = $("#cmpOut");
+  out.innerHTML = R`$(f\circ g)(x)=f\big(g(x)\big)=${fg}$ &nbsp;` + (c1 ? R`<span class="sm">($W_g=${SETTEX[g.W]}\subset D_f$ ✓)</span>` : R`<span class="sm">($W_g=${SETTEX[g.W]}\not\subset D_f=${SETTEX[f.D]}$ – trzeba zawęzić dziedzinę)</span>`)
+    + "<br>" + R`$(g\circ f)(x)=g\big(f(x)\big)=${gf}$ &nbsp;` + (c2 ? R`<span class="sm">($W_f=${SETTEX[f.W]}\subset D_g$ ✓)</span>` : R`<span class="sm">($W_f=${SETTEX[f.W]}\not\subset D_g=${SETTEX[g.D]}$ – trzeba zawęzić dziedzinę)</span>`)
+    + (fg === gf ? "<br><b>Tu akurat wyszło to samo</b> – ale to wyjątek." : "<br>Różne wyniki → złożenie <b>nie jest przemienne</b>.");
+  tex(out);
+  const P = Plot($("#cmpCv"), {x:[-4,4], y:[-3,4]}); if(!P) return;
+  P.grid(1).fn(x => f.f(g.f(x)), "--c1", 2.6).fn(x => g.f(f.f(x)), "--c2", 2.2, [6,4]);
+});
+
+/* ---- W: granica ciągu ---- */
+const SEQS = [
+  {f:n=>(n+1)/n, g:1, y:[0.4,2.2]},
+  {f:n=>Math.pow(-1,n)/n, g:0, y:[-1.1,0.8]},
+  {f:n=>(2*n*n-1)/(n*n+3), g:2, y:[0,2.5]},
+];
+widget(["#seqSel","#seqEps"], function(){
+  const s = SEQS[+$("#seqSel").value], e = +$("#seqEps").value; $("#seqEpsV").textContent = fmt(e,2);
+  let n0 = 1; for (let n = 3000; n >= 1; n--) if (Math.abs(s.f(n) - s.g) >= e) { n0 = n + 1; break; }
+  const N = Math.max(25, Math.min(60, n0 + 10));
+  const P = Plot($("#seqCv"), {x:[0, N+1], y:s.y}); if(!P) return;
+  P.grid(5, .5).band(s.g - e, s.g + e, "--c3", .18).line(0,s.g,N+1,s.g,"--c3",1.5,[5,4]);
+  P.vband(n0 - .5, N+1, "--c1", .07);
+  for (let n = 1; n <= N; n++){ const ins = Math.abs(s.f(n) - s.g) < e; P.dot(n, s.f(n), ins ? "--c1" : "--c2", 3.5); }
+  P.line(n0-.5, s.y[0], n0-.5, s.y[1], "--c1", 1.5, [3,3]).text("n₀ = " + n0, n0, s.y[1] - (s.y[1]-s.y[0])*.08, "--c1");
+  $("#seqOut").innerHTML = `Dla ε = ${fmt(e,2)} wystarczy n₀ = <b>${n0}</b>: od tego miejsca wszystkie wyrazy są w pasie (g − ε, g + ε). Im mniejsze ε, tym dalej n₀ – ale <b>zawsze istnieje</b>. To jest definicja granicy.`;
+});
+
+/* ---- W: trzy ciągi ---- */
+const TS = [
+  {a:n=>-1/n, b:n=>Math.cos(n*Math.PI/4)/n, c:n=>1/n, g:0, y:[-1.1,1.1], txt:R`$-\frac1n\le\frac1n\cos\frac{n\pi}4\le\frac1n$, obie skrajne → 0`},
+  {a:n=>3, b:n=>Math.pow(Math.pow(2,n)+Math.pow(3,n),1/n), c:n=>3*Math.pow(2,1/n), g:3, y:[2.8,6.2], txt:R`$3\le\sqrt[n]{2^n+3^n}\le3\sqrt[n]2$, obie skrajne → 3`},
+  {a:n=>-1/n, b:n=>Math.sin(n)/n, c:n=>1/n, g:0, y:[-1.1,1.1], txt:R`$-\frac1n\le\frac{\sin n}n\le\frac1n$, obie skrajne → 0`},
+];
+widget(["#tsSel","#tsN"], function(){
+  const s = TS[+$("#tsSel").value], N = +$("#tsN").value; $("#tsNV").textContent = N;
+  const P = Plot($("#tsCv"), {x:[0,N+1], y:s.y}); if(!P) return;
+  P.grid(N>40?10:5, .5).line(0,s.g,N+1,s.g,"--c3",1.5,[5,4]);
+  for (let n = 1; n <= N; n++){ P.dot(n,s.a(n),"--c2",2.5).dot(n,s.c(n),"--c2",2.5).dot(n,s.b(n),"--c1",3.8); }
+  const o = $("#tsOut"); o.innerHTML = s.txt + R` ⇒ $\lim b_n=${s.g}$. <span class="sm">(czerwone – „policjanci” aₙ, cₙ; niebieskie – bₙ)</span>`; tex(o);
+});
+
+/* ---- W: szeregi ---- */
+const SER = [
+  {a:n=>Math.pow(-1,n+1)/n, S:Math.LN2, txt:R`Zbieżny z kryterium Leibniza ($\frac1n$ maleje do 0). Suma $=\ln2\approx0{,}693$. Sumy skaczą góra-dół, ale coraz mniej. Bezwzględnie – rozbieżny (harmoniczny), więc zbieżność <b>warunkowa</b>.`},
+  {a:n=>1/n, S:Infinity, txt:R`Rozbieżny, choć $a_n\to0$ – sumy rosną jak $\ln n$ (powoli, ale do ∞). Pokazuje, że warunek konieczny nie jest wystarczający.`},
+  {a:n=>1/(n*n), S:Math.PI*Math.PI/6, txt:R`Zbieżny z kryterium porównawczego ($\frac1{n^2}\le\frac1{n(n-1)}$). Suma $=\frac{\pi^2}6\approx1{,}645$.`},
+  {a:n=>Math.pow(.5,n), S:1, txt:R`Geometryczny, $q=\frac12$, suma $=\frac{1/2}{1-1/2}=1$.`},
+  {a:n=>Math.pow(-1,n+1), S:NaN, txt:R`Rozbieżny: $S_{2n}=0$, $S_{2n+1}=1$. Tu $a_n\not\to0$ – warunek konieczny nie spełniony.`},
+];
+widget(["#serSel","#serN"], function(){
+  const s = SER[+$("#serSel").value], N = +$("#serN").value; $("#serNV").textContent = N;
+  const S = []; let acc = 0; for (let n = 1; n <= N; n++){ acc += s.a(n); S.push(acc); }
+  const ymax = Math.max(1.2, ...S) * 1.1, ymin = Math.min(0, ...S) - .1;
+  const P = Plot($("#serCv"), {x:[0,N+1], y:[ymin, ymax]}); if(!P) return;
+  P.grid(N>50?10:5, ymax>4?1:.5);
+  if (isFinite(s.S)) P.line(0,s.S,N+1,s.S,"--c3",1.5,[5,4]);
+  S.forEach((v,i) => { if (i) P.line(i, S[i-1], i+1, v, "--c1", 1, [2,2]); P.dot(i+1, v, "--c1", 3.2); });
+  const o = $("#serOut"); o.innerHTML = R`$S_{${N}}\approx${fmt(acc,4).replace(",","{,}")}$. ` + s.txt; tex(o);
+});
+
+/* ---- W: sąsiedztwo ---- */
+widget(["#nbSel","#nbX0","#nbR"], function(){
+  const t = $("#nbSel").value, x0 = +$("#nbX0").value, r = +$("#nbR").value;
+  $("#nbX0V").textContent = fmt(x0,1); $("#nbRV").textContent = fmt(r,1);
+  const P = Plot($("#nbCv"), {x:[-6,6], y:[-1,1]}); if(!P) return;
+  P.line(-6,0,6,0,"--axis",1.5);
+  for (let k = -6; k <= 6; k++){ P.line(k,-.08,k,.08,"--axis",1); P.text(String(k).replace("-","−"), k, -.5, "--muted", "center", 11); }
+  const a = t==="P" ? x0 : x0 - r, b = t==="L" ? x0 : x0 + r;
+  P.line(a,0,b,0,"--c1",6);
+  if (t!=="P") P.dot(a,0,"--c1",5,true);
+  if (t!=="L") P.dot(b,0,"--c1",5,true);
+  if (t==="O") P.dot(x0,0,"--c3",5); else P.dot(x0,0,"--c2",6,true);
+  P.text("x₀", x0, .4, t==="O" ? "--c3" : "--c2", "center");
+  const s = {S:R`S(x_0,r)=(${fmt(x0-r,1)},\,${fmt(x0+r,1)})\setminus\{${fmt(x0,1)}\}`, L:R`S(x_0^-,r)=(${fmt(x0-r,1)},\,${fmt(x0,1)})`, P:R`S(x_0^+,r)=(${fmt(x0,1)},\,${fmt(x0+r,1)})`, O:R`O(x_0,r)=(${fmt(x0-r,1)},\,${fmt(x0+r,1)})`}[t].replace(/(\d),(\d)/g,"$1{,}$2");
+  const o = $("#nbOut"); o.innerHTML = `$${s}$ — ` + (t==="O" ? "<b>zawiera</b> x₀ (zielona kropka)." : "x₀ <b>nie należy</b> (pusta kropka)."); tex(o);
+});
+
+/* ---- W: granice jednostronne ---- */
+const LIMS = [
+  {n:"sgn x, x₀ = 0", f:x=>Math.sign(x), x0:0, L:-1, P:1, fx0:0, rng:[-2,2,-2,2]},
+  {n:"|x|/x, x₀ = 0", f:x=>Math.abs(x)/x, x0:0, L:-1, P:1, fx0:null, rng:[-2,2,-2,2]},
+  {n:"1/x, x₀ = 0", f:x=>1/x, x0:0, L:-Infinity, P:Infinity, fx0:null, rng:[-2,2,-6,6]},
+  {n:"(x²−1)/(x−1), x₀ = 1", f:x=>(x*x-1)/(x-1), x0:1, L:2, P:2, fx0:null, rng:[-1,3,-1,4]},
+  {n:"x+1 dla x<1, 3−x dla x≥1; x₀ = 1", f:x=>x<1?x+1:3-x, x0:1, L:2, P:2, fx0:2, rng:[-1,3,-1,3.5]},
+  {n:"x² dla x<1, x+2 dla x≥1; x₀ = 1", f:x=>x<1?x*x:x+2, x0:1, L:1, P:3, fx0:3, rng:[-1,3,-1,5]},
+];
+$("#limSel").innerHTML = LIMS.map((l,i)=>`<option value="${i}">${l.n}</option>`).join("");
+widget(["#limSel","#limD"], function(){
+  const l = LIMS[+$("#limSel").value], d = Math.pow(+$("#limD").value/100, 2) * 1.2 + 1e-4;
+  $("#limDV").textContent = fmt(d,4);
+  const [xa,xb,ya,yb] = l.rng, P = Plot($("#limCv"), {x:[xa,xb], y:[ya,yb]}); if(!P) return;
+  P.grid(1).fn(l.f, "--c1", 2.4, null, xa, l.x0 - 1e-9).fn(l.f, "--c1", 2.4, null, l.x0 + 1e-9, xb);
+  if (isFinite(l.L)) P.dot(l.x0, l.L, "--c1", 5, true);
+  if (isFinite(l.P)) P.dot(l.x0, l.P, "--c1", 5, true);
+  if (l.fx0 != null) P.dot(l.x0, l.fx0, "--c1", 5);
+  const xl = l.x0 - d, xr = l.x0 + d, fl = l.f(xl), fr = l.f(xr);
+  const cl = v => Math.max(ya, Math.min(yb, v));
+  P.line(xl, 0, xl, cl(fl), "--c2", 1.2, [3,3]).dot(xl, cl(fl), "--c2", 5);
+  P.line(xr, 0, xr, cl(fr), "--c3", 1.2, [3,3]).dot(xr, cl(fr), "--c3", 5);
+  const same = l.L === l.P;
+  $("#limOut").innerHTML = `<span style="color:var(--c2)">f(x₀ − δ) = ${fmt(fl)}</span> &nbsp; <span style="color:var(--c3)">f(x₀ + δ) = ${fmt(fr)}</span><br>`
+    + `lim lewostronna = <b>${fmt(l.L)}</b>, lim prawostronna = <b>${fmt(l.P)}</b> ⇒ ` + (same ? `granica <b>istnieje</b> i wynosi ${fmt(l.L)}.` : `granice jednostronne są różne ⇒ granica <b>nie istnieje</b>.`)
+    + (l.fx0 == null ? " <span class='sm'>(f(x₀) nawet nie jest określone – to nie przeszkadza granicy.)</span>" : "");
+});
+
+/* ---- W: ciągłość z parametrem ---- */
+widget(["#ctA"], function(){
+  const a = +$("#ctA").value; $("#ctAV").textContent = fmt(a,1);
+  const P = Plot($("#ctCv"), {x:[-1,5], y:[-1,7.5]}); if(!P) return;
+  P.grid(1).fn(x => x + 2, "--c1", 2.4);
+  const ok = a === 4;
+  if (!ok) P.dot(2, 4, "--c1", 5, true);
+  P.dot(2, a, ok ? "--c3" : "--c2", 6);
+  const o = $("#ctOut");
+  o.innerHTML = R`Dla $x\ne2$: $\frac{x^2-4}{x-2}=x+2$, więc $\lim_{x\to2}f(x)=4$. Teraz $f(2)=a=${fmt(a,1).replace(",","{,}")}$. ` +
+    (ok ? R`<b style="color:var(--good)">$\lim_{x\to2}f(x)=f(2)$ ⇒ ciągła w 2 ✓</b>` : R`<b style="color:var(--bad)">$\lim_{x\to2}f(x)=4\ne f(2)$ ⇒ nieciągła</b> (spróbuj a = 4).`);
+  tex(o);
+});
+
+/* ---- W: sieczna/styczna ---- */
+const TG = [
+  {f:x=>x*x, d:x=>2*x, y:[-1.5,5]},
+  {f:Math.sin, d:Math.cos, y:[-2,2]},
+  {f:x=>x*x*x-3*x, d:x=>3*x*x-3, y:[-4,4]},
+  {f:Math.exp, d:Math.exp, y:[-1,8]},
+  {f:Math.abs, d:x => x>0?1:x<0?-1:NaN, y:[-1,3]},
+];
+widget(["#tgSel","#tgX0","#tgH"], function(){
+  const s = TG[+$("#tgSel").value], x0 = +$("#tgX0").value; let h = +$("#tgH").value; if (Math.abs(h) < .005) h = h < 0 ? -.005 : .005;
+  $("#tgX0V").textContent = fmt(x0,1); $("#tgHV").textContent = fmt(h,2);
+  const P = Plot($("#tgCv"), {x:[-3,3], y:s.y}); if(!P) return;
+  P.grid(1).fn(s.f, "--c1", 2.6);
+  const q = (s.f(x0+h) - s.f(x0)) / h, d = s.d(x0);
+  P.fn(x => s.f(x0) + q*(x - x0), "--c2", 1.8, [6,4]);
+  if (isFinite(d)) P.fn(x => s.f(x0) + d*(x - x0), "--c3", 1.8);
+  P.dot(x0, s.f(x0), "--c1", 5).dot(x0+h, s.f(x0+h), "--c2", 5);
+  $("#tgOut").innerHTML = `<span style="color:var(--c2)">iloraz różnicowy (sieczna) = ${fmt(q,4)}</span><br><span style="color:var(--c3)">f′(x₀) (styczna) = ${isFinite(d) ? fmt(d,4) : "nie istnieje (z lewej −1, z prawej 1)"}</span><br><span class="sm">Zmniejszaj |h| → sieczna obraca się do stycznej.</span>`;
+});
+
+/* ---- W: f, f', f'' ---- */
+const PZ = [
+  {f:x=>x**3-3*x, d1:x=>3*x*x-3, d2:x=>6*x, ext:[[-1,2,"max"],[1,-2,"min"]], inf:[[0,0]], asym:[], rng:[-3,3,-5,5], txt:R`$f'=3x^2-3=0\iff x=\pm1$. Max $(-1,2)$, min $(1,-2)$. $f''=6x$: przegięcie w $(0,0)$; wklęsła dla $x<0$, wypukła dla $x>0$.`},
+  {f:x=>x*x/(x-1), d1:x=>x*(x-2)/((x-1)**2), d2:x=>2/((x-1)**3), ext:[[0,0,"max"],[2,4,"min"]], inf:[], asym:[["v",1],["l",1,1]], rng:[-4,5,-6,9], txt:R`Asymptoty: $x=1$ (pionowa), $y=x+1$ (ukośna). Max $(0,0)$, min $(2,4)$. $f''=\frac2{(x-1)^3}$ – brak przegięć. Pełne rozwiązanie w zakładce Trening.`},
+  {f:x=>x*Math.exp(-x), d1:x=>(1-x)*Math.exp(-x), d2:x=>(x-2)*Math.exp(-x), ext:[[1,1/Math.E,"max"]], inf:[[2,2/Math.E/Math.E]], asym:[["h",0]], rng:[-1,6,-1.5,1.2], txt:R`$f'=(1-x)e^{-x}$: max w $x=1$, $f(1)=\frac1e$. $f''=(x-2)e^{-x}$: przegięcie w $x=2$. Asymptota pozioma $y=0$ w $+\infty$.`},
+  {f:x=>x**4-2*x*x, d1:x=>4*x**3-4*x, d2:x=>12*x*x-4, ext:[[-1,-1,"min"],[0,0,"max"],[1,-1,"min"]], inf:[[-1/Math.sqrt(3),-5/9],[1/Math.sqrt(3),-5/9]], asym:[], rng:[-2.2,2.2,-2,3], txt:R`$f'=4x(x^2-1)$: min w $\pm1$ ($f=-1$), max w $0$. $f''=12x^2-4=0\iff x=\pm\frac1{\sqrt3}$ – przegięcia. Funkcja parzysta.`},
+];
+widget(["#pzSel","#pz1","#pz2"], function(){
+  const s = PZ[+$("#pzSel").value], [xa,xb,ya,yb] = s.rng;
+  const P = Plot($("#pzCv"), {x:[xa,xb], y:[ya,yb]}); if(!P) return;
+  P.grid(1);
+  s.asym.forEach(a => { if (a[0]==="v") P.line(a[1],ya,a[1],yb,"--muted",1.2,[5,4]); else if (a[0]==="l") P.fn(x=>a[1]*x+a[2],"--muted",1.2,[5,4]); else P.line(xa,a[1],xb,a[1],"--muted",1.2,[5,4]); });
+  if ($("#pz2").checked) P.fn(s.d2, "--c3", 1.6);
+  if ($("#pz1").checked) P.fn(s.d1, "--c2", 1.8);
+  P.fn(s.f, "--c1", 2.8);
+  s.ext.forEach(e => P.dot(e[0], e[1], "--c4", 5.5));
+  s.inf.forEach(e => P.diamond(e[0], e[1], "--c3", 6));
+  const o = $("#pzOut"); o.innerHTML = s.txt + `<br><span class="sm">Zauważ: tam, gdzie czerwona f′ przecina oś – ekstremum f; gdzie zielona f″ zmienia znak – przegięcie.</span>`; tex(o);
+});
+
+/* ---------------- FISZKI ---------------- */
+const CARDS = [
+  {id:"kol-inf", k:1, q:"Definicja kresu dolnego zbioru", a:R`Niech $X\subset\mathbb R$ ograniczony z dołu. $a=\inf X$ ⇔ $$\forall_{x\in X}\ x\ge a\ \ \text{oraz}\ \ \forall_{\varepsilon>0}\ \exists_{x_0\in X}\ x_0\lt a+\varepsilon.$$ (Największe ograniczenie dolne.) Gdy $X$ nieograniczony z dołu: $\inf X=-\infty$.`},
+  {id:"kol-funkcja", k:1, q:"Definicja funkcji", a:R`Funkcją określoną na $X\subset\mathbb R$ o wartościach w $Y\subset\mathbb R$ nazywamy przyporządkowanie <b>każdemu</b> elementowi $x\in X$ <b>dokładnie jednego</b> elementu $y\in Y$. Ozn. $f:X\to Y$. $X=D_f$ – dziedzina, $Y$ – przeciwdziedzina.`},
+  {id:"kol-zlozenie", k:1, q:"Definicja złożenia funkcji", a:R`Niech $f:X\to Y$, $g:Y\to Z$. Funkcję $h:X\to Z$, $$h(x)=g\big(f(x)\big),$$ nazywamy złożeniem funkcji $f$ i $g$ i oznaczamy $g\circ f$. (Najpierw $f$, potem $g$; wymagamy $W_f\subset D_g$.)`},
+  {id:"kol-ciag", k:1, q:"Definicja ciągu liczbowego", a:R`Ciągiem liczbowym nazywamy funkcję $a:\mathbb N\to\mathbb R$. Wartość dla $n$ to $n$-ty wyraz $a_n$; ciąg oznaczamy $(a_n)_{n\in\mathbb N}$.`},
+  {id:"kol-3ciagi", k:1, q:"Twierdzenie o trzech ciągach", a:R`Jeśli $a_n\le b_n\le c_n$ dla $n\ge n_0$ oraz $\lim a_n=\lim c_n=b$, to $\lim b_n=b$.`},
+  {id:"kol-porown", k:1, q:"Kryterium porównawcze (szeregi)", a:R`Jeśli $0\le a_n\le b_n$ dla $n\in\mathbb N$, to: <br>• $\sum b_n$ zbieżny ⇒ $\sum a_n$ zbieżny;<br>• $\sum a_n$ rozbieżny ⇒ $\sum b_n$ rozbieżny.`},
+  {id:"kol-leibniz", k:1, q:"Kryterium Leibniza", a:R`Jeżeli $a_n>0$, ciąg $(a_n)$ jest malejący i $\lim_{n\to\infty}a_n=0$, to szereg przemienny $\sum_{n=1}^\infty(-1)^{n+1}a_n$ jest zbieżny.`},
+  {id:"kol-wkw", k:1, q:"Warunek konieczny i wystarczający istnienia granicy funkcji w punkcie", a:R`$f$ ma w $x_0$ granicę (właściwą lub niewłaściwą) ⇔ $$\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x).$$ Wspólna wartość jest granicą funkcji.`},
+  {id:"kol-ciaglosc", k:1, q:"Definicja ciągłości funkcji w punkcie", a:R`Niech $f$ będzie określona przynajmniej na otoczeniu $O(x_0)$. $f$ jest ciągła w $x_0$ ⇔ $$\lim_{x\to x_0}f(x)=f(x_0).$$`},
+  {id:"kol-sasiedztwo", k:1, q:"Definicja sąsiedztwa punktu", a:R`Sąsiedztwem o promieniu $r>0$ punktu $x_0$ nazywamy zbiór $$S(x_0,r)=(x_0-r,\,x_0+r)\setminus\{x_0\}.$$ Lewostronne $(x_0-r,x_0)$, prawostronne $(x_0,x_0+r)$. (Otoczenie – bez wyrzucania $x_0$.)`},
+  {id:"x-sup", q:"Definicja kresu górnego", a:R`$b=\sup X$ ⇔ $\forall_{x\in X}\ x\le b$ oraz $\forall_{\varepsilon>0}\exists_{x_0\in X}\ x_0>b-\varepsilon$.`},
+  {id:"x-granciagu", q:"Definicja granicy ciągu", a:R`$\lim a_n=a$ ⇔ $\forall_{\varepsilon>0}\exists_{n_0\in\mathbb N}\forall_{n\ge n_0}\ |a_n-a|<\varepsilon$.`},
+  {id:"x-otoczenie", q:"Definicja otoczenia punktu", a:R`$O(x_0,r)=(x_0-r,\,x_0+r)$, $r>0$. Lewostronne $(x_0-r,x_0]$, prawostronne $[x_0,x_0+r)$.`},
+  {id:"x-heine", q:"Granica funkcji wg Heinego", a:R`$\lim_{x\to x_0}f(x)=g$ ⇔ dla każdego ciągu $(x_n)\subset S(x_0)$: $x_n\to x_0\Rightarrow f(x_n)\to g$.`},
+  {id:"x-wkszereg", q:"Warunek konieczny zbieżności szeregu", a:R`Jeśli $\sum a_n$ zbieżny, to $a_n\to0$. (Odwrotnie nie: $\sum\frac1n$.)`},
+  {id:"x-dalem", q:"Kryterium d’Alemberta", a:R`$a_n>0$, $\lim\frac{a_{n+1}}{a_n}=g$. $g<1$ ⇒ zbieżny, $g>1$ ⇒ rozbieżny.`},
+  {id:"x-cauchy", q:"Kryterium Cauchy’ego (pierwiastkowe)", a:R`$a_n\ge0$, $\lim\sqrt[n]{a_n}=g$. $g<1$ ⇒ zbieżny, $g>1$ ⇒ rozbieżny.`},
+  {id:"x-poch", q:"Definicja pochodnej w punkcie", a:R`$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}$ (o ile granica istnieje). Styczna: $y=f'(x_0)(x-x_0)+f(x_0)$.`},
+  {id:"x-zloz", q:"Pochodna funkcji złożonej", a:R`$(g\circ f)'(x_0)=g'\big(f(x_0)\big)\cdot f'(x_0)$.`},
+  {id:"x-iloraz", q:"Pochodna ilorazu", a:R`$\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$, $g\ne0$.`},
+  {id:"x-ekstr", q:"Warunek konieczny i wystarczające istnienia ekstremum", a:R`Konieczny: $f'(x_0)=0$ (gdy pochodna istnieje). Wystarczający: $f'$ zmienia znak w $x_0$ (+→− max, −→+ min) albo $f''(x_0)\ne0$ ($<0$ max, $>0$ min).`},
+  {id:"x-hosp", q:"Reguła de l’Hospitala", a:R`Jeśli $f,g\to0$ (lub $\to\infty$) i istnieje $\lim\frac{f'}{g'}$, to $\lim\frac fg=\lim\frac{f'}{g'}$.`},
+  {id:"x-lagr", q:"Twierdzenie Lagrange’a", a:R`$f$ ciągła na $[a,b]$, różniczkowalna na $(a,b)$ ⇒ $\exists_{c\in(a,b)}\ f'(c)=\frac{f(b)-f(a)}{b-a}$.`},
+  {id:"x-rolle", q:"Twierdzenie Rolle’a", a:R`$f$ ciągła na $[a,b]$, różniczkowalna na $(a,b)$, $f(a)=f(b)$ ⇒ $\exists_{c\in(a,b)}\ f'(c)=0$.`},
+  {id:"x-asym", q:"Asymptota ukośna – wzory", a:R`$y=Ax+B$ w $\infty$ ⇔ $A=\lim_{x\to\infty}\frac{f(x)}x$, $B=\lim_{x\to\infty}(f(x)-Ax)$ (skończone).`},
+  {id:"x-darb", q:"Twierdzenie Darboux", a:R`$f$ ciągła na $[a,b]$, $f(a)\lt f(b)$ ⇒ $\forall_{w\in(f(a),f(b))}\exists_{c\in(a,b)}\ f(c)=w$.`},
+];
+let deck = [], di = 0, shown = false;
+function buildDeck(){
+  const mode = $("#fcSet").value, st = fcState();
+  deck = CARDS.filter(c => mode==="kol" ? c.k : mode==="bad" ? st[c.id] !== "g" : true);
+  di = 0; showCard();
+}
+function showCard(){
+  shown = false; $("#fcA").classList.add("hide"); $("#fcHint").classList.remove("hide");
+  const st = fcState(), good = deck.filter(c => st[c.id]==="g").length;
+  if (!deck.length){ $("#fcQ").textContent = "Brak kart – wszystko umiesz! 🎉"; $("#fcA").innerHTML = ""; $("#fcMeta").textContent = ""; return; }
+  const c = deck[di];
+  $("#fcQ").innerHTML = c.q + (c.k ? ' <span class="star">KOLOS</span>' : "");
+  $("#fcA").innerHTML = c.a; tex($("#fcA"));
+  $("#fcMeta").textContent = `Karta ${di+1}/${deck.length} · umiesz ${good}/${deck.length}` + (st[c.id]==="g" ? " · ta: ✓" : st[c.id]==="b" ? " · ta: ✗" : "");
+}
+$("#fcCard").onclick = () => { shown = !shown; $("#fcA").classList.toggle("hide", !shown); $("#fcHint").classList.toggle("hide", shown); };
+function mark(v){ if(!deck.length) return; const st = fcState(); st[deck[di].id] = v; LS.set("fc", st); renderToc(); di = (di+1) % deck.length; showCard(); }
+$("#fcGood").onclick = () => mark("g"); $("#fcBad").onclick = () => mark("b");
+$("#fcNext").onclick = () => { if(deck.length){ di = (di+1) % deck.length; showCard(); } };
+$("#fcPrev").onclick = () => { if(deck.length){ di = (di-1+deck.length) % deck.length; showCard(); } };
+$("#fcShuffle").onclick = () => { for (let i = deck.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [deck[i],deck[j]] = [deck[j],deck[i]]; } di = 0; showCard(); };
+$("#fcSet").onchange = buildDeck;
+
+/* ---------------- QUIZ ---------------- */
+const QZ = [
+  {q:R`Ile wynosi $\inf\{\frac1n: n\in\mathbb N\}$ i czy jest to minimum?`, o:[R`$0$, nie jest minimum`, R`$0$, jest minimum`, R`$1$, jest minimum`, R`nie istnieje`], c:0, e:R`Wszystkie $\frac1n>0$, a dla każdego $\varepsilon>0$ istnieje $n$ z $\frac1n<\varepsilon$. Ale $0\notin$ zbioru, więc min nie istnieje. ($1$ to max i sup.)`},
+  {q:R`Druga część definicji $a=\inf X$ to:`, o:[R`$\forall_{\varepsilon>0}\exists_{x_0\in X}\ x_0\lt a+\varepsilon$`, R`$\forall_{\varepsilon>0}\exists_{x_0\in X}\ x_0>a-\varepsilon$`, R`$a\in X$`, R`$\exists_{\varepsilon>0}\forall_{x\in X}\ x\lt a+\varepsilon$`], c:0, e:R`Mówi, że $a+\varepsilon$ już nie jest ograniczeniem dolnym. Wersja z $b-\varepsilon$ jest dla sup; $a\in X$ – to minimum.`},
+  {q:R`Który zbiór ma kres dolny, ale nie ma elementu najmniejszego?`, o:[R`$(0,1]$`, R`$[0,1]$`, R`$\{1,2,3\}$`, R`$\mathbb N$`], c:0, e:R`$\inf(0,1]=0\notin(0,1]$.`},
+  {q:R`Co jest kluczowe w definicji funkcji?`, o:[R`każdemu $x\in X$ dokładnie jeden $y\in Y$`, R`każdemu $y\in Y$ dokładnie jeden $x\in X$`, R`różnym $x$ różne $y$`, R`$W_f=Y$`], c:0, e:R`Opcja 2 to (z grubsza) bijekcja odwrotna, 3 – różnowartościowość, 4 – funkcja „na”.`},
+  {q:R`$f(x)=\sin x$, $g(x)=x^2$. Ile wynosi $(f\circ g)(x)$?`, o:[R`$\sin x^2$`, R`$\sin^2x$`, R`$x^2\sin x$`, R`$\sin\sin x$`], c:0, e:R`$(f\circ g)(x)=f(g(x))=f(x^2)=\sin x^2$. Natomiast $(g\circ f)(x)=\sin^2x$.`},
+  {q:R`Kiedy złożenie $g\circ f$ jest dobrze określone na całym $D_f$?`, o:[R`gdy $W_f\subset D_g$`, R`gdy $W_g\subset D_f$`, R`gdy $D_f=D_g$`, R`zawsze`], c:0, e:R`Wartości $f$ wchodzą jako argumenty do $g$, więc muszą leżeć w dziedzinie $g$.`},
+  {q:R`Ciąg liczbowy to:`, o:[R`funkcja $\mathbb N\to\mathbb R$`, R`funkcja $\mathbb R\to\mathbb N$`, R`dowolny zbiór liczb`, R`funkcja $\mathbb Z\to\mathbb R$`], c:0, e:R`Def. 3.1.`},
+  {q:R`$\lim_{n\to\infty}\sqrt[n]{2^n+5^n}=$`, o:[R`$5$`, R`$7$`, R`$1$`, R`$\infty$`], c:0, e:R`Tw. o 3 ciągach: $5\le\sqrt[n]{2^n+5^n}\le5\sqrt[n]2\to5$.`},
+  {q:R`W twierdzeniu o trzech ciągach, $a_n\le b_n\le c_n$ i $a_n\to1$, $c_n\to3$. Co wiemy o $\lim b_n$?`, o:[R`nic – twierdzenia nie można użyć`, R`$\lim b_n=2$`, R`$\lim b_n\in[1,3]$ na pewno istnieje`, R`$\lim b_n=1$`], c:0, e:R`Twierdzenie wymaga, by $a_n$ i $c_n$ miały <b>tę samą</b> granicę. Np. $b_n=2+(-1)^n\cdot0{,}5$ nie ma granicy.`},
+  {q:R`$0\le a_n\le b_n$ i $\sum a_n$ jest rozbieżny. Wtedy:`, o:[R`$\sum b_n$ rozbieżny`, R`$\sum b_n$ zbieżny`, R`nic nie wiadomo`, R`$\sum(b_n-a_n)$ zbieżny`], c:0, e:R`Mniejszy rozbieżny ⇒ większy rozbieżny.`},
+  {q:R`$0\le a_n\le b_n$ i $\sum a_n$ jest zbieżny. Wtedy o $\sum b_n$:`, o:[R`nic nie wiadomo`, R`zbieżny`, R`rozbieżny`, R`zbieżny bezwzględnie`], c:0, e:R`Np. $a_n=\frac1{n^2}$, $b_n=\frac1n$ – większy rozbieżny; albo $b_n=\frac2{n^2}$ – zbieżny.`},
+  {q:R`Z czym porównujemy $\frac1{n^2}$, żeby pokazać zbieżność $\sum\frac1{n^2}$ (jak w skrypcie)?`, o:[R`$\frac1{n(n-1)}$`, R`$\frac1n$`, R`$\frac1{n^3}$`, R`$\frac1{2^n}$`], c:0, e:R`$\frac1{n^2}\le\frac1{n(n-1)}=\frac1{n-1}-\frac1n$ – szereg teleskopowy zbieżny.`},
+  {q:R`Szereg $\sum_{n=1}^\infty(-1)^{n+1}\frac1n$ jest:`, o:[R`zbieżny warunkowo`, R`zbieżny bezwzględnie`, R`rozbieżny`, R`rozbieżny do $\infty$`], c:0, e:R`Leibniz daje zbieżność, a $\sum\frac1n$ (wartości bezwzględne) jest rozbieżny.`},
+  {q:R`Założenia kryterium Leibniza dla $\sum(-1)^{n+1}a_n$:`, o:[R`$a_n>0$, $(a_n)$ malejący, $a_n\to0$`, R`$a_n\to0$`, R`$(a_n)$ ograniczony`, R`$\lim\frac{a_{n+1}}{a_n}<1$`], c:0, e:R`Samo $a_n\to0$ nie wystarczy – potrzebna też monotoniczność.`},
+  {q:R`Szereg $\sum(-1)^n\frac{n}{n+1}$ jest:`, o:[R`rozbieżny (warunek konieczny)`, R`zbieżny z Leibniza`, R`zbieżny bezwzględnie`, R`zbieżny warunkowo`], c:0, e:R`$\frac{n}{n+1}\to1\ne0$, więc wyrazy szeregu nie dążą do 0 ⇒ rozbieżny.`},
+  {q:R`Granica $\lim_{x\to x_0}f(x)$ istnieje wtedy i tylko wtedy, gdy:`, o:[R`$\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)$`, R`$f(x_0)$ istnieje`, R`$f$ jest ciągła w $x_0$`, R`istnieje granica lewostronna`], c:0, e:R`Tw. 22. Ciągłość to więcej niż istnienie granicy.`},
+  {q:R`$\lim_{x\to0}\frac{|x|}{x}$:`, o:[R`nie istnieje`, R`$=1$`, R`$=0$`, R`$=-1$`], c:0, e:R`Lewostronna $-1$, prawostronna $1$ – różne.`},
+  {q:R`$f$ jest ciągła w $x_0$ ⇔`, o:[R`$\lim_{x\to x_0}f(x)=f(x_0)$`, R`istnieje $\lim_{x\to x_0}f(x)$`, R`$f(x_0)$ jest określone`, R`$f'(x_0)$ istnieje`], c:0, e:R`Def. 6.3 (przy $f$ określonej na otoczeniu $x_0$). Różniczkowalność ⇒ ciągłość, ale nie odwrotnie.`},
+  {q:R`Sąsiedztwo $S(2,\,0{,}5)$ to:`, o:[R`$(1{,}5;\,2{,}5)\setminus\{2\}$`, R`$(1{,}5;\,2{,}5)$`, R`$[1{,}5;\,2{,}5]$`, R`$(2;\,2{,}5)$`], c:0, e:R`Sąsiedztwo nie zawiera samego punktu. Opcja 2 to otoczenie, opcja 4 – sąsiedztwo prawostronne.`},
+  {q:R`Czym różni się sąsiedztwo od otoczenia punktu $x_0$?`, o:[R`sąsiedztwo nie zawiera $x_0$`, R`otoczenie nie zawiera $x_0$`, R`sąsiedztwo jest domknięte`, R`niczym`], c:0, e:R`$S(x_0,r)=O(x_0,r)\setminus\{x_0\}$.`},
+  {q:R`$(x^2\sin x)'=$`, o:[R`$2x\sin x+x^2\cos x$`, R`$2x\cos x$`, R`$2x\sin x-x^2\cos x$`, R`$x^2\cos x$`], c:0, e:R`Pochodna iloczynu: $f'g+fg'$.`},
+  {q:R`$(\ln(x^2+1))'=$`, o:[R`$\frac{2x}{x^2+1}$`, R`$\frac1{x^2+1}$`, R`$\frac{2x}{\ln(x^2+1)}$`, R`$2x\ln x$`], c:0, e:R`Złożona: $\frac1{x^2+1}\cdot2x$.`},
+  {q:R`$f'(x_0)=0$ to warunek na ekstremum:`, o:[R`konieczny, ale nie wystarczający`, R`wystarczający`, R`konieczny i wystarczający`, R`ani konieczny, ani wystarczający`], c:0, e:R`$f(x)=x^3$: $f'(0)=0$, a ekstremum brak.`},
+  {q:R`$f''(x)>0$ na $(a,b)$ oznacza, że $f$ jest tam:`, o:[R`ściśle wypukła`, R`ściśle wklęsła`, R`rosnąca`, R`ma przegięcie`], c:0, e:R`Tw. 40.`},
+  {q:R`$\lim_{x\to0}\frac{1-\cos x}{x^2}=$`, o:[R`$\frac12$`, R`$1$`, R`$0$`, R`$2$`], c:0, e:R`H: $\frac{\sin x}{2x}\to\frac12$.`},
+  {q:R`Równanie stycznej do $y=x^2$ w $x_0=1$:`, o:[R`$y=2x-1$`, R`$y=2x+1$`, R`$y=x+1$`, R`$y=2x$`], c:0, e:R`$f(1)=1$, $f'(1)=2$: $y=2(x-1)+1=2x-1$.`},
+];
+let qOrder = [], qi = 0, qScore = 0, qAnswered = false;
+function shuffleArr(a){ for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function startQuiz(){ qOrder = shuffleArr(QZ.map((_,i)=>i)); qi = 0; qScore = 0; showQ(); }
+function showQ(){
+  const card = $("#qzCard");
+  if (qi >= qOrder.length){
+    const best = LS.get("qbest", 0); if (qScore > best) LS.set("qbest", qScore);
+    card.innerHTML = `<h3 style="margin-top:0">Wynik: ${qScore}/${QZ.length}</h3><p>${qScore >= QZ.length*.85 ? "Bardzo dobrze – jesteś gotowy." : qScore >= QZ.length*.6 ? "Nieźle. Przejrzyj wyjaśnienia tam, gdzie był błąd." : "Wróć do działów i fiszek, potem spróbuj ponownie."}</p><p class="sm">Najlepszy wynik: ${Math.max(best,qScore)}/${QZ.length}</p>`;
+    $("#qzNext").textContent = "Od nowa"; $("#qzMeta").textContent = ""; $("#qzBar").style.width = "100%"; return;
+  }
+  qAnswered = false; $("#qzNext").textContent = "Pomiń →";
+  const q = QZ[qOrder[qi]], opts = shuffleArr(q.o.map((t,i)=>({t, ok:i===q.c})));
+  $("#qzMeta").textContent = `Pytanie ${qi+1}/${QZ.length} · wynik ${qScore}`;
+  $("#qzBar").style.width = (qi/QZ.length*100) + "%";
+  card.innerHTML = `<div style="font-weight:600">${q.q}</div>` + opts.map((o,i)=>`<button class="opt" data-ok="${o.ok?1:0}">${o.t}</button>`).join("") + `<div class="expl hide" id="qzE">${q.e}</div>`;
+  card.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (qAnswered) return; qAnswered = true;
+    const ok = b.dataset.ok === "1"; if (ok) qScore++;
+    card.querySelectorAll(".opt").forEach(x => { if (x.dataset.ok === "1") x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    $("#qzE").classList.remove("hide"); $("#qzE").insertAdjacentHTML("afterbegin", ok ? "<b style='color:var(--good)'>Dobrze!</b> " : "<b style='color:var(--bad)'>Nie.</b> ");
+    $("#qzNext").textContent = "Dalej →"; $("#qzMeta").textContent = `Pytanie ${qi+1}/${QZ.length} · wynik ${qScore}`;
+  });
+  tex(card);
+}
+$("#qzNext").onclick = () => { if (qi >= qOrder.length) startQuiz(); else { qi++; showQ(); } };
+
+/* ---------------- TRENING ---------------- */
+const DER = [
+  {q:R`(3x^4-2x^2+5x-7)'`, a:R`$12x^3-4x+5$`, s:R`Pochodna sumy, $(x^n)'=nx^{n-1}$, stała → 0.`},
+  {q:R`(x^2\sin x)'`, a:R`$2x\sin x+x^2\cos x$`, s:R`Iloczyn: $(fg)'=f'g+fg'$.`},
+  {q:R`\left(\dfrac{e^x}{x}\right)'`, a:R`$\dfrac{e^x x-e^x}{x^2}=\dfrac{e^x(x-1)}{x^2}$`, s:R`Iloraz: $\frac{f'g-fg'}{g^2}$.`},
+  {q:R`(\sin(3x^2))'`, a:R`$6x\cos(3x^2)$`, s:R`Złożona: zewn. $\sin u\to\cos u$, wewn. $(3x^2)'=6x$.`},
+  {q:R`(\ln(x^2+1))'`, a:R`$\dfrac{2x}{x^2+1}$`, s:R`$(\ln u)'=\frac{u'}{u}$.`},
+  {q:R`\left(\sqrt{1+x^3}\right)'`, a:R`$\dfrac{3x^2}{2\sqrt{1+x^3}}$`, s:R`$(\sqrt u)'=\frac{u'}{2\sqrt u}$.`},
+  {q:R`(x\ln x)'`, a:R`$\ln x+1$`, s:R`Iloczyn: $1\cdot\ln x+x\cdot\frac1x$.`},
+  {q:R`(\operatorname{arctg}2x)'`, a:R`$\dfrac{2}{1+4x^2}$`, s:R`$\frac1{1+u^2}\cdot u'$, $u=2x$.`},
+  {q:R`\left(\dfrac{x+1}{x-1}\right)'`, a:R`$\dfrac{(x-1)-(x+1)}{(x-1)^2}=-\dfrac{2}{(x-1)^2}$`, s:R`Iloraz.`},
+  {q:R`(e^{\sin x})'`, a:R`$e^{\sin x}\cos x$`, s:R`$(e^u)'=e^u u'$.`},
+  {q:R`(\operatorname{tg}^2x)'`, a:R`$2\operatorname{tg}x\cdot\dfrac1{\cos^2x}$`, s:R`$(u^2)'=2uu'$, $u=\operatorname{tg}x$.`},
+  {q:R`(x^x)'`, a:R`$x^x(\ln x+1)$`, s:R`$x^x=e^{x\ln x}$ ⇒ $e^{x\ln x}\cdot(x\ln x)'=x^x(\ln x+1)$.`},
+  {q:R`(\arcsin\sqrt x)'`, a:R`$\dfrac{1}{\sqrt{1-x}}\cdot\dfrac{1}{2\sqrt x}=\dfrac{1}{2\sqrt{x(1-x)}}$`, s:R`$(\arcsin u)'=\frac{u'}{\sqrt{1-u^2}}$, $u=\sqrt x$, $u^2=x$.`},
+  {q:R`(\cos^3 2x)'`, a:R`$3\cos^2 2x\cdot(-\sin2x)\cdot2=-6\cos^22x\,\sin2x$`, s:R`Trzy warstwy: $u^3$, $\cos v$, $2x$.`},
+  {q:R`(2^x x^3)'`, a:R`$2^x\ln2\cdot x^3+2^x\cdot3x^2$`, s:R`Iloczyn, $(a^x)'=a^x\ln a$.`},
+  {q:R`(\ln\sin x)'`, a:R`$\dfrac{\cos x}{\sin x}=\operatorname{ctg}x$`, s:R`$\frac{u'}{u}$.`},
+  {q:R`\left(\dfrac1{x^3}\right)'`, a:R`$-3x^{-4}=-\dfrac3{x^4}$`, s:R`$x^{-3}$, wzór potęgowy.`},
+  {q:R`(\sqrt[3]{x})'`, a:R`$\frac13x^{-2/3}=\dfrac1{3\sqrt[3]{x^2}}$`, s:R`$x^{1/3}$.`},
+  {q:R`(xe^{-x})'`, a:R`$e^{-x}-xe^{-x}=e^{-x}(1-x)$`, s:R`Iloczyn; $(e^{-x})'=-e^{-x}$.`},
+  {q:R`(\operatorname{arcctg}x^2)'`, a:R`$-\dfrac{2x}{1+x^4}$`, s:R`$-\frac{u'}{1+u^2}$, $u=x^2$.`},
+  {q:R`\left(\dfrac{\sin x}{1+\cos x}\right)'`, a:R`$\dfrac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\dfrac{1}{1+\cos x}$`, s:R`Iloraz, potem $\cos^2+\sin^2=1$.`},
+  {q:R`(\ln(x+\sqrt{x^2+1}))'`, a:R`$\dfrac{1}{\sqrt{x^2+1}}$`, s:R`$\frac{1+\frac{x}{\sqrt{x^2+1}}}{x+\sqrt{x^2+1}}=\frac{\frac{\sqrt{x^2+1}+x}{\sqrt{x^2+1}}}{x+\sqrt{x^2+1}}$.`},
+];
+const HOS = [
+  {q:R`\lim_{x\to0}\frac{e^x-1}{x}`, a:R`$\left[\frac00\right]\overset{H}{=}\lim\frac{e^x}{1}=1$`},
+  {q:R`\lim_{x\to\infty}\frac{\ln x}{x}`, a:R`$\left[\frac\infty\infty\right]\overset{H}{=}\lim\frac{1/x}{1}=0$`},
+  {q:R`\lim_{x\to0^+}x\ln x`, a:R`$[0\cdot\infty]$: $=\lim\frac{\ln x}{1/x}\overset{H}{=}\lim\frac{1/x}{-1/x^2}=\lim(-x)=0$`},
+  {q:R`\lim_{x\to0}\frac{1-\cos x}{x^2}`, a:R`$\overset{H}{=}\lim\frac{\sin x}{2x}=\frac12$`},
+  {q:R`\lim_{x\to0^+}x^x`, a:R`$[0^0]$: $x^x=e^{x\ln x}\to e^0=1$`},
+  {q:R`\lim_{x\to\infty}\frac{x^2}{e^x}`, a:R`$\overset{H}{=}\lim\frac{2x}{e^x}\overset{H}{=}\lim\frac{2}{e^x}=0$`},
+  {q:R`\lim_{x\to0}\frac{\sin 3x}{x}`, a:R`$\overset{H}{=}\lim\frac{3\cos3x}{1}=3$`},
+  {q:R`\lim_{x\to0}\left(\frac1x-\frac1{\sin x}\right)`, a:R`$[\infty-\infty]$: $=\lim\frac{\sin x-x}{x\sin x}\overset{H}{=}\lim\frac{\cos x-1}{\sin x+x\cos x}\overset{H}{=}\lim\frac{-\sin x}{2\cos x-x\sin x}=0$`},
+  {q:R`\lim_{x\to\infty}\left(1+\frac2x\right)^x`, a:R`$[1^\infty]$: $=e^{\lim x\ln(1+\frac2x)}$, a $\lim\frac{\ln(1+2/x)}{1/x}\overset{H}{=}\lim\frac{2}{1+2/x}=2$ ⇒ $e^2$`},
+  {q:R`\lim_{x\to1}\frac{\ln x}{x-1}`, a:R`$\overset{H}{=}\lim\frac{1/x}{1}=1$`},
+];
+let trMode = "d", trList = [], ti = 0, trOk = 0, trAll = 0;
+function trStart(){
+  trMode = $("#trSel").value;
+  $("#trDrill").classList.toggle("hide", trMode === "p"); $("#trFull").classList.toggle("hide", trMode !== "p");
+  if (trMode === "p") { tex($("#trFull")); return; }
+  trList = shuffleArr((trMode === "d" ? DER : HOS).slice()); ti = 0; trOk = 0; trAll = 0; trShow();
+}
+function trShow(){
+  const t = trList[ti % trList.length];
+  $("#trQ").innerHTML = trMode === "d" ? `$$${t.q}=\\ ?$$` : `$$${t.q}$$`;
+  $("#trA").innerHTML = trMode === "d" ? `<b>Wynik:</b> ${t.a}<br><span class="sm">${t.s}</span>` : t.a;
+  $("#trA").classList.add("hide"); $("#trShow").textContent = "Pokaż rozwiązanie";
+  $("#trMeta").textContent = `Zadanie ${ti % trList.length + 1}/${trList.length} · dobrze ${trOk}/${trAll}` + (trMode==="d" ? " · policz na kartce, potem sprawdź" : "");
+  tex($("#trQ")); tex($("#trA"));
+}
+$("#trShow").onclick = () => { const h = $("#trA").classList.toggle("hide"); $("#trShow").textContent = h ? "Pokaż rozwiązanie" : "Ukryj"; };
+$("#trGood").onclick = () => { trOk++; trAll++; ti++; trShow(); };
+$("#trBad").onclick = () => { trAll++; trList.push(trList[ti % trList.length]); ti++; trShow(); };
+$("#trSel").onchange = trStart;
+
+/* ---------------- init ---------------- */
+function init(){
+  tex(document.body);
+  renderToc(); buildDeck(); startQuiz(); trStart(); route();
+}
+if (document.readyState === "complete") init(); else addEventListener("load", init);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

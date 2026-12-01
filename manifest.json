@@ -1,0 +1,9 @@
+{
+  "name": "Analiza – kolokwium 1",
+  "short_name": "Analiza",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "lang": "pl"
+}
